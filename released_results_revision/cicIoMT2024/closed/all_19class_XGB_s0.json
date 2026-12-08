@@ -1,0 +1,21 @@
+{
+ "featset": "all",
+ "task": "19class",
+ "model": "XGB",
+ "seed": 0,
+ "seconds": 57.10517692565918,
+ "full": {
+  "n": 1614182,
+  "accuracy": 0.9465859487963563,
+  "macro_precision": 0.8982118936396813,
+  "macro_recall": 0.885969780839933,
+  "macro_f1": 0.874905568884705
+ },
+ "dedup": {
+  "n": 892050,
+  "accuracy": 0.9099433888234965,
+  "macro_precision": 0.8720537913595791,
+  "macro_recall": 0.8830434195308157,
+  "macro_f1": 0.8441990882672205
+ }
+}

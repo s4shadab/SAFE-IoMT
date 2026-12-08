@@ -1,0 +1,46 @@
+{
+ "all": {
+  "n_test": 1614182,
+  "exact_duplicates_within_test": 721914,
+  "identical_to_training_sample": 12228,
+  "n_test_dedup": 892050,
+  "family_dedup": {
+   "DDoS": 479370,
+   "DoS": 286120,
+   "MQTT": 63715,
+   "Benign": 37607,
+   "Recon": 23494,
+   "Spoofing": 1744
+  },
+  "duplicates_by_family": {
+   "Benign": 0,
+   "DDoS": 587365,
+   "DoS": 130547,
+   "Recon": 4002,
+   "Spoofing": 0,
+   "MQTT": 0
+  }
+ },
+ "clean": {
+  "n_test": 1614182,
+  "exact_duplicates_within_test": 724201,
+  "identical_to_training_sample": 197328,
+  "n_test_dedup": 889255,
+  "family_dedup": {
+   "DDoS": 478544,
+   "DoS": 285684,
+   "MQTT": 63715,
+   "Benign": 37607,
+   "Recon": 21961,
+   "Spoofing": 1744
+  },
+  "duplicates_by_family": {
+   "Benign": 0,
+   "DDoS": 587884,
+   "DoS": 130846,
+   "Recon": 5471,
+   "Spoofing": 0,
+   "MQTT": 0
+  }
+ }
+}

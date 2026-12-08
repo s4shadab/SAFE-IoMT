@@ -1,8 +1,8 @@
-# raw data and local runs (CICIoMT2024 is not redistributed)
-CICIoMT2024/
-results/
-results_quick/
-cache/
+# raw data and local runs at the repository root (the datasets are not redistributed)
+/CICIoMT2024/
+/results/
+/results_quick/
+/cache/
 *.pcap
 
 # Python
@@ -12,4 +12,4 @@ __pycache__/
 .venv/
 
 # output of regenerate_tables.py
-regenerated/
+/regenerated/

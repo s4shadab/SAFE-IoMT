@@ -1,0 +1,26 @@
+19:37:32 closed dedup audit {'all': {'n_test': 1614182, 'exact_duplicates_within_test': 721914, 'identical_to_training_sample': 12228, 'n_test_dedup': 892050, 'family_dedup': {'DDoS': 479370, 'DoS': 286120, 'MQTT': 63715, 'Benign': 37607, 'Recon': 23494, 'Spoofing': 1744}, 'duplicates_by_family': {'Benign': 0, 'DDoS': 587365, 'DoS': 130547, 'Recon': 4002, 'Spoofing': 0, 'MQTT': 0}}, 'clean': {'n_test': 1614182, 'exact_duplicates_within_test': 724201, 'identical_to_training_sample': 197328, 'n_test_dedup': 889255, 'family_dedup': {'DDoS': 478544, 'DoS': 285684, 'MQTT': 63715, 'Benign': 37607, 'Recon': 21961, 'Spoofing': 1744}, 'duplicates_by_family': {'Benign': 0, 'DDoS': 587884, 'DoS': 130846, 'Recon': 5471, 'Spoofing': 0, 'MQTT': 0}}}
+19:38:36 closed all 2class RF s0: full acc=0.9986 dedup acc=0.9975 F1=0.9845
+19:39:16 closed all 2class RF s1: full acc=0.9987 dedup acc=0.9977 F1=0.9855
+19:39:57 closed all 2class RF s2: full acc=0.9987 dedup acc=0.9976 F1=0.9853
+19:40:11 closed all 2class XGB s0: full acc=0.9991 dedup acc=0.9983 F1=0.9894
+19:40:11 closed all 2class XGB s1: full acc=0.9991 dedup acc=0.9983 F1=0.9894
+19:40:11 closed all 2class XGB s2: full acc=0.9991 dedup acc=0.9983 F1=0.9894
+19:41:00 closed all 6class RF s0: full acc=0.9981 dedup acc=0.9965 F1=0.9422
+19:41:48 closed all 6class RF s1: full acc=0.9980 dedup acc=0.9964 F1=0.9377
+19:42:35 closed all 6class RF s2: full acc=0.9980 dedup acc=0.9963 F1=0.9409
+19:43:59 closed all 6class XGB s0: full acc=0.9986 dedup acc=0.9975 F1=0.9477
+19:43:59 closed all 6class XGB s1: full acc=0.9986 dedup acc=0.9975 F1=0.9477
+19:44:00 closed all 6class XGB s2: full acc=0.9986 dedup acc=0.9975 F1=0.9477
+19:44:56 closed all 19class RF s0: full acc=0.9915 dedup acc=0.9851 F1=0.8615
+19:45:52 closed all 19class RF s1: full acc=0.9920 dedup acc=0.9859 F1=0.8678
+19:46:49 closed all 19class RF s2: full acc=0.9915 dedup acc=0.9851 F1=0.8631
+19:50:45 closed all 19class XGB s0: full acc=0.9466 dedup acc=0.9099 F1=0.8442
+19:50:45 closed all 19class XGB s1: full acc=0.9466 dedup acc=0.9099 F1=0.8442
+19:50:45 closed all 19class XGB s2: full acc=0.9466 dedup acc=0.9099 F1=0.8442
+19:52:02 closed clean 6class RF s0: full acc=0.6992 dedup acc=0.7173 F1=0.7958
+19:53:14 closed clean 6class RF s1: full acc=0.6992 dedup acc=0.7168 F1=0.7866
+19:54:19 closed clean 6class RF s2: full acc=0.6989 dedup acc=0.7173 F1=0.7915
+19:55:43 closed clean 6class XGB s0: full acc=0.7383 dedup acc=0.7172 F1=0.7846
+19:55:43 closed clean 6class XGB s1: full acc=0.7383 dedup acc=0.7172 F1=0.7846
+19:55:43 closed clean 6class XGB s2: full acc=0.7383 dedup acc=0.7172 F1=0.7846
+19:55:43 closed ALL DONE
