@@ -1,0 +1,69 @@
+Table 3 (this study)
+               accuracy_mean                 macro_f1_mean                
+task                19class  2class  6class       19class  2class  6class
+model featset                                                            
+LR    all            0.6879  0.9965  0.6636        0.6213  0.9622  0.7308
+      clean             NaN     NaN  0.6613           NaN     NaN  0.7292
+MLP   all            0.6949  0.9980  0.7076        0.6242  0.9789  0.7434
+      clean             NaN     NaN  0.6953           NaN     NaN  0.7436
+RF    all            0.9915  0.9987  0.9980        0.8662  0.9855  0.9419
+      clean             NaN     NaN  0.6991           NaN     NaN  0.7785
+XGB   all            0.9653  0.9990  0.9983        0.8790  0.9885  0.9457
+      clean             NaN     NaN  0.7331           NaN     NaN  0.7901
+
+Table 4
+                           auroc  auprc  tpr5_benign  unknown_recall  benign_false_alarm  openset_macro_f1
+method                                                                                                   
+Autoencoder               0.957  0.685        0.648           0.600               0.137             0.701
+Class distance (default)  0.932  0.601        0.264           0.530               0.227             0.670
+Entropy + distance        0.930  0.601        0.300           0.532               0.218             0.672
+RF-MSP                    0.901  0.627        0.505           0.727               0.085             0.763
+Isolation Forest          0.899  0.471        0.024           0.404               0.197             0.636
+Deep SVDD                 0.878  0.672        0.604           0.637               0.165             0.711
+Energy                    0.657  0.493        0.342           0.467               0.146             0.654
+XGB-MSP                   0.647  0.313        0.230           0.360               0.085             0.693
+Entropy                   0.608  0.384        0.218           0.403               0.151             0.644
+MSP                       0.553  0.290        0.170           0.333               0.150             0.635
+
+Table 5
+                         rule  alpha  overall_false_unknown  worst_protocol_false_unknown  unknown_recall
+           Class-conditional   0.01                  0.011                         0.066           0.168
+Class x protocol (SAFE-IoMT)   0.01                  0.011                         0.032           0.171
+           Class-conditional   0.05                  0.054                         0.275           0.369
+Class x protocol (SAFE-IoMT)   0.05                  0.051                         0.102           0.354
+           Class-conditional   0.10                  0.102                         0.442           0.505
+Class x protocol (SAFE-IoMT)   0.10                  0.096                         0.170           0.427
+
+Figure 2 values (alpha=0.05)
+                 detector  worst_class  worst_class_x_protocol
+             Autoencoder        0.306                   0.090
+Class distance (default)        0.318                   0.114
+      Entropy + distance        0.270                   0.134
+                  RF-MSP        0.229                   0.110
+        Isolation Forest        0.590                   0.091
+               Deep SVDD        0.423                   0.090
+                  Energy        0.132                   0.074
+                 XGB-MSP        0.166                   0.086
+                 Entropy        0.147                   0.115
+                     MSP        0.166                   0.112
+
+Table 6
+              params_or_nodes  model_bytes  latency_ms_single  throughput_per_s_batch4096
+SAFE-IoMT            18886.0      77799.0           0.413405                2.125068e+04
+RF                 4168958.0  466960366.0          17.481245                1.073856e+05
+XGBoost                  NaN    9833357.0           1.074592                2.948553e+05
+Autoencoder           3964.0      18464.0           0.157032                5.223557e+06
+DeepSVDD              4864.0      20248.0           0.098150                1.241438e+07
+IsoForest            22834.0    2149299.0          11.975081                1.017760e+05
+
+Audit: train rows 7160831 | test rows 1614182 | test duplicates 721914 | constant ['Drate']
+Single-feature six-class macro-F1 (top 3): [('IAT', 0.8782881088695387), ('Tot sum', 0.5391672960193022), ('Magnitue', 0.5120211603353219)]
+IAT training medians by family: {'Benign': 169461488.0, 'DDoS': 84696584.0, 'DoS': 84675072.0, 'Recon': 0.10011351108551025, 'Spoofing': 169402128.0, 'MQTT': 84666960.0}
+DDoS/DoS folds, range of detector mean AUROC: 0.244 - 0.577
+Benign-reference rule @0.01: known attacks flagged unknown 0.976 | open-set macro-F1 0.255
+Class distance, realised overall false-unknown (class rule): [0.0067, 0.0141, 0.03, 0.0611, 0.1088, 0.1932]
+Class distance, worst protocol (class rule): [0.023, 0.053, 0.11, 0.318, 0.563, 0.798]
+Class distance, worst protocol (class x protocol): [0.015, 0.032, 0.055, 0.114, 0.177, 0.273]
+Exchangeable reference: [0.005, 0.0101, 0.0201, 0.0502, 0.0999, 0.1994]
+Selected beta per fold: {'DDoS': 0.25, 'DoS': 0.25, 'MQTT': 0.0, 'Recon': 0.0, 'Spoofing': 0.0, 'TCPIP-Flood': 0.5}
+Entropy+distance minus class distance, AUROC: {'mean_diff': -0.016736171273865143, 'ci95': [-0.02440376862089502, -0.009364046730167696], 'safe_wins': 1, 'n': 30}

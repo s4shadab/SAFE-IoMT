@@ -1,0 +1,1697 @@
+{
+ "backend": "torch",
+ "fold": "DoS",
+ "seed": 1,
+ "unknown": [
+  "DoS"
+ ],
+ "known": [
+  "Benign",
+  "DDoS",
+  "Recon",
+  "Spoofing",
+  "MQTT"
+ ],
+ "beta": 0.25,
+ "mlp_val_macro_f1": 0.8878847617227483,
+ "mlp_epochs": 20,
+ "n_test": 266204,
+ "n_unknown": 80000,
+ "n_benign": 37607,
+ "seconds_safe": 63.19236922264099,
+ "seconds_baselines": 79.98332977294922,
+ "methods": {
+  "SAFE": {
+   "auroc": 0.479244865409712,
+   "auprc": 0.2680825658738762,
+   "tpr_at_5fpr_benign": 0.0004375,
+   "tpr_at_5fpr_known": 0.000825,
+   "class@0.01": {
+    "unknown_recall": 0.0134375,
+    "unknown_as_benign": 0.000175,
+    "unknown_alerted": 0.999825,
+    "benign_false_alarm": 0.1444943760470125,
+    "benign_false_unknown": 0.03621666179168772,
+    "known_attack_false_unknown": 0.007691945328640551,
+    "known_attack_acc": 0.9726979683304509,
+    "openset_macro_f1": 0.6467030732073291,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.23582766439909297,
+     "TCP": 0.08570552147239263,
+     "UDP": 0.5580159433126661
+    },
+    "benign_false_alarm_worst_protocol": 0.5580159433126661
+   },
+   "class@0.05": {
+    "unknown_recall": 0.04695,
+    "unknown_as_benign": 0.0001625,
+    "unknown_alerted": 0.9998375,
+    "benign_false_alarm": 0.1893796367697503,
+    "benign_false_unknown": 0.08575531151115484,
+    "known_attack_false_unknown": 0.057571821772983305,
+    "known_attack_acc": 0.9272057982328041,
+    "openset_macro_f1": 0.6455816743049737,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.2675736961451247,
+     "TCP": 0.11748466257668712,
+     "UDP": 0.6988485385296723
+    },
+    "benign_false_alarm_worst_protocol": 0.6988485385296723
+   },
+   "class@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.13255510942111842,
+     "unknown_recall": 0.0075125,
+     "unknown_alerted": 0.9998,
+     "known_false_unknown": 0.008501428540740263,
+     "worst_protocol_known_false_unknown": 0.08193979933110368
+    },
+    "0.01": {
+     "benign_false_alarm": 0.1444943760470125,
+     "unknown_recall": 0.0134375,
+     "unknown_alerted": 0.999825,
+     "known_false_unknown": 0.013452987046465168,
+     "worst_protocol_known_false_unknown": 0.09531772575250837
+    },
+    "0.02": {
+     "benign_false_alarm": 0.15667295982130985,
+     "unknown_recall": 0.02215,
+     "unknown_alerted": 0.9998375,
+     "known_false_unknown": 0.02078365663465876,
+     "worst_protocol_known_false_unknown": 0.15719063545150502
+    },
+    "0.05": {
+     "benign_false_alarm": 0.1893796367697503,
+     "unknown_recall": 0.04695,
+     "unknown_alerted": 0.9998375,
+     "known_false_unknown": 0.06326394706880625,
+     "worst_protocol_known_false_unknown": 0.2692307692307692
+    },
+    "0.1": {
+     "benign_false_alarm": 0.23886510490068338,
+     "unknown_recall": 0.090125,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.11759682928401108,
+     "worst_protocol_known_false_unknown": 0.34615384615384615
+    },
+    "0.2": {
+     "benign_false_alarm": 0.4059350652803999,
+     "unknown_recall": 0.198975,
+     "unknown_alerted": 0.9999875,
+     "known_false_unknown": 0.23113359541148418,
+     "worst_protocol_known_false_unknown": 0.4682274247491639
+    }
+   },
+   "class+protocol@0.01": {
+    "unknown_recall": 0.0128875,
+    "unknown_as_benign": 0.000175,
+    "unknown_alerted": 0.999825,
+    "benign_false_alarm": 0.11723881192331215,
+    "benign_false_unknown": 0.03002100672747095,
+    "known_attack_false_unknown": 0.008580253975517675,
+    "known_attack_acc": 0.9717423635739618,
+    "openset_macro_f1": 0.6538085230155675,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.1927437641723356,
+     "TCP": 0.08622699386503067,
+     "UDP": 0.3328166519043401
+    },
+    "benign_false_alarm_worst_protocol": 0.3328166519043401
+   },
+   "class+protocol@0.05": {
+    "unknown_recall": 0.047825,
+    "unknown_as_benign": 0.0001625,
+    "unknown_alerted": 0.9998375,
+    "benign_false_alarm": 0.18326375408833462,
+    "benign_false_unknown": 0.10649613103943414,
+    "known_attack_false_unknown": 0.04759853832849923,
+    "known_attack_acc": 0.9369973821813361,
+    "openset_macro_f1": 0.6542462471858937,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.23129251700680273,
+     "TCP": 0.11871165644171779,
+     "UDP": 0.6443755535872453
+    },
+    "benign_false_alarm_worst_protocol": 0.6443755535872453
+   },
+   "class+protocol@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.11239928736671365,
+     "unknown_recall": 0.007625,
+     "unknown_alerted": 0.9998125,
+     "known_false_unknown": 0.008469205817275676,
+     "worst_protocol_known_false_unknown": 0.03678929765886288
+    },
+    "0.01": {
+     "benign_false_alarm": 0.11723881192331215,
+     "unknown_recall": 0.0128875,
+     "unknown_alerted": 0.999825,
+     "known_false_unknown": 0.012910571201477948,
+     "worst_protocol_known_false_unknown": 0.0451505016722408
+    },
+    "0.02": {
+     "benign_false_alarm": 0.14957321775201426,
+     "unknown_recall": 0.0237125,
+     "unknown_alerted": 0.9998375,
+     "known_false_unknown": 0.026127258275869477,
+     "worst_protocol_known_false_unknown": 0.0910496737449553
+    },
+    "0.05": {
+     "benign_false_alarm": 0.18326375408833462,
+     "unknown_recall": 0.047825,
+     "unknown_alerted": 0.9998375,
+     "known_false_unknown": 0.05949388842344955,
+     "worst_protocol_known_false_unknown": 0.13819635650435635
+    },
+    "0.1": {
+     "benign_false_alarm": 0.2364985242109182,
+     "unknown_recall": 0.0952875,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.11882666322957616,
+     "worst_protocol_known_false_unknown": 0.18440010560856937
+    },
+    "0.2": {
+     "benign_false_alarm": 0.3946339777169144,
+     "unknown_recall": 0.20525,
+     "unknown_alerted": 0.9999875,
+     "known_false_unknown": 0.21855062189856286,
+     "worst_protocol_known_false_unknown": 0.3377926421404682
+    }
+   }
+  },
+  "U": {
+   "auroc": 0.4111500929759833,
+   "auprc": 0.24542831498413165,
+   "tpr_at_5fpr_benign": 0.0004625,
+   "tpr_at_5fpr_known": 0.0005375,
+   "class@0.01": {
+    "unknown_recall": 0.0198125,
+    "unknown_as_benign": 0.000175,
+    "unknown_alerted": 0.999825,
+    "benign_false_alarm": 0.11633472491823331,
+    "benign_false_unknown": 0.007977238280107426,
+    "known_attack_false_unknown": 0.00847258020013863,
+    "known_attack_acc": 0.9724893503906539,
+    "openset_macro_f1": 0.652328289646611,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.22448979591836735,
+     "TCP": 0.08736196319018405,
+     "UDP": 0.31399468556244464
+    },
+    "benign_false_alarm_worst_protocol": 0.31399468556244464
+   },
+   "class@0.05": {
+    "unknown_recall": 0.062075,
+    "unknown_as_benign": 0.0001375,
+    "unknown_alerted": 0.9998625,
+    "benign_false_alarm": 0.1817480788151142,
+    "benign_false_unknown": 0.07892147738452948,
+    "known_attack_false_unknown": 0.051097936028318205,
+    "known_attack_acc": 0.9337335208651588,
+    "openset_macro_f1": 0.6530177919091356,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.2562358276643991,
+     "TCP": 0.12411042944785276,
+     "UDP": 0.5899025686448184
+    },
+    "benign_false_alarm_worst_protocol": 0.5899025686448184
+   },
+   "class@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.11319701119472439,
+     "unknown_recall": 0.0125125,
+     "unknown_alerted": 0.999825,
+     "known_false_unknown": 0.0043446972138085115,
+     "worst_protocol_known_false_unknown": 0.03177257525083612
+    },
+    "0.01": {
+     "benign_false_alarm": 0.11633472491823331,
+     "unknown_recall": 0.0198125,
+     "unknown_alerted": 0.999825,
+     "known_false_unknown": 0.008372537646881914,
+     "worst_protocol_known_false_unknown": 0.07859531772575251
+    },
+    "0.02": {
+     "benign_false_alarm": 0.14207461376871328,
+     "unknown_recall": 0.0322625,
+     "unknown_alerted": 0.9998375,
+     "known_false_unknown": 0.01952697041953986,
+     "worst_protocol_known_false_unknown": 0.1020066889632107
+    },
+    "0.05": {
+     "benign_false_alarm": 0.1817480788151142,
+     "unknown_recall": 0.062075,
+     "unknown_alerted": 0.9998625,
+     "known_false_unknown": 0.05671736375158428,
+     "worst_protocol_known_false_unknown": 0.1688963210702341
+    },
+    "0.1": {
+     "benign_false_alarm": 0.23623261626824793,
+     "unknown_recall": 0.0899125,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.11374084337608215,
+     "worst_protocol_known_false_unknown": 0.205685618729097
+    },
+    "0.2": {
+     "benign_false_alarm": 0.350147578908182,
+     "unknown_recall": 0.2494625,
+     "unknown_alerted": 1.0,
+     "known_false_unknown": 0.22538720972696613,
+     "worst_protocol_known_false_unknown": 0.36454849498327757
+    }
+   },
+   "class+protocol@0.01": {
+    "unknown_recall": 0.0175875,
+    "unknown_as_benign": 0.000175,
+    "unknown_alerted": 0.999825,
+    "benign_false_alarm": 0.13611827585289973,
+    "benign_false_unknown": 0.049219560188262824,
+    "known_attack_false_unknown": 0.007954400156126975,
+    "known_attack_acc": 0.9729738823798596,
+    "openset_macro_f1": 0.6547220258823608,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.1927437641723356,
+     "TCP": 0.08751533742331288,
+     "UDP": 0.48073516386182463
+    },
+    "benign_false_alarm_worst_protocol": 0.48073516386182463
+   },
+   "class+protocol@0.05": {
+    "unknown_recall": 0.056,
+    "unknown_as_benign": 0.0001375,
+    "unknown_alerted": 0.9998625,
+    "benign_false_alarm": 0.18326375408833462,
+    "benign_false_unknown": 0.1061238599196958,
+    "known_attack_false_unknown": 0.042396549055499104,
+    "known_attack_acc": 0.9423070452297153,
+    "openset_macro_f1": 0.657328093749801,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.2290249433106576,
+     "TCP": 0.12441717791411043,
+     "UDP": 0.6034100974313552
+    },
+    "benign_false_alarm_worst_protocol": 0.6034100974313552
+   },
+   "class+protocol@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.11322360198899141,
+     "unknown_recall": 0.0115,
+     "unknown_alerted": 0.999825,
+     "known_false_unknown": 0.008399389916435736,
+     "worst_protocol_known_false_unknown": 0.0323992003922604
+    },
+    "0.01": {
+     "benign_false_alarm": 0.13611827585289973,
+     "unknown_recall": 0.0175875,
+     "unknown_alerted": 0.999825,
+     "known_false_unknown": 0.01628858671134884,
+     "worst_protocol_known_false_unknown": 0.06785350582732999
+    },
+    "0.02": {
+     "benign_false_alarm": 0.14909458345520782,
+     "unknown_recall": 0.0294375,
+     "unknown_alerted": 0.9998375,
+     "known_false_unknown": 0.025192799295396445,
+     "worst_protocol_known_false_unknown": 0.08999358805114473
+    },
+    "0.05": {
+     "benign_false_alarm": 0.18326375408833462,
+     "unknown_recall": 0.056,
+     "unknown_alerted": 0.9998625,
+     "known_false_unknown": 0.05526734119567786,
+     "worst_protocol_known_false_unknown": 0.12865386791385358
+    },
+    "0.1": {
+     "benign_false_alarm": 0.23152604568298454,
+     "unknown_recall": 0.08305,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.10383772636463234,
+     "worst_protocol_known_false_unknown": 0.17685663636706522
+    },
+    "0.2": {
+     "benign_false_alarm": 0.3417980695083362,
+     "unknown_recall": 0.1367375,
+     "unknown_alerted": 1.0,
+     "known_false_unknown": 0.21223496809950376,
+     "worst_protocol_known_false_unknown": 0.32441471571906355
+    }
+   }
+  },
+  "A": {
+   "auroc": 0.5263680674488733,
+   "auprc": 0.2949919134877848,
+   "tpr_at_5fpr_benign": 0.003125,
+   "tpr_at_5fpr_known": 0.0222125,
+   "class@0.01": {
+    "unknown_recall": 0.0111,
+    "unknown_as_benign": 0.0003125,
+    "unknown_alerted": 0.9996875,
+    "benign_false_alarm": 0.1409046188209642,
+    "benign_false_unknown": 0.03196213470896376,
+    "known_attack_false_unknown": 0.008223584594574588,
+    "known_attack_acc": 0.9704502782694132,
+    "openset_macro_f1": 0.6447307839135782,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.17913832199546487,
+     "TCP": 0.1153680981595092,
+     "UDP": 0.3195305580159433
+    },
+    "benign_false_alarm_worst_protocol": 0.3195305580159433
+   },
+   "class@0.05": {
+    "unknown_recall": 0.0449,
+    "unknown_as_benign": 0.0003125,
+    "unknown_alerted": 0.9996875,
+    "benign_false_alarm": 0.22065041082777143,
+    "benign_false_unknown": 0.11524450235328529,
+    "known_attack_false_unknown": 0.056932508731670224,
+    "known_attack_acc": 0.9229661433272542,
+    "openset_macro_f1": 0.6370776921799547,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.2675736961451247,
+     "TCP": 0.18579754601226994,
+     "UDP": 0.466563330380868
+    },
+    "benign_false_alarm_worst_protocol": 0.466563330380868
+   },
+   "class@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.1144999601138086,
+     "unknown_recall": 0.006175,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.00465081308672209,
+     "worst_protocol_known_false_unknown": 0.046822742474916385
+    },
+    "0.01": {
+     "benign_false_alarm": 0.1409046188209642,
+     "unknown_recall": 0.0111,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.01301798027969324,
+     "worst_protocol_known_false_unknown": 0.0903010033444816
+    },
+    "0.02": {
+     "benign_false_alarm": 0.18251921184885792,
+     "unknown_recall": 0.019875,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.027582651285686665,
+     "worst_protocol_known_false_unknown": 0.17391304347826086
+    },
+    "0.05": {
+     "benign_false_alarm": 0.22065041082777143,
+     "unknown_recall": 0.0449,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.0687095873343215,
+     "worst_protocol_known_false_unknown": 0.32608695652173914
+    },
+    "0.1": {
+     "benign_false_alarm": 0.2903980641901774,
+     "unknown_recall": 0.0873625,
+     "unknown_alerted": 0.9997,
+     "known_false_unknown": 0.1193368563510988,
+     "worst_protocol_known_false_unknown": 0.45652173913043476
+    },
+    "0.2": {
+     "benign_false_alarm": 0.35062621320498844,
+     "unknown_recall": 0.1943875,
+     "unknown_alerted": 0.9997625,
+     "known_false_unknown": 0.21293312710790316,
+     "worst_protocol_known_false_unknown": 0.7909698996655519
+    }
+   },
+   "class+protocol@0.01": {
+    "unknown_recall": 0.0111,
+    "unknown_as_benign": 0.0003125,
+    "unknown_alerted": 0.9996875,
+    "benign_false_alarm": 0.1467014119711756,
+    "benign_false_unknown": 0.038157789773180524,
+    "known_attack_false_unknown": 0.009118622852412902,
+    "known_attack_acc": 0.9693533516827392,
+    "openset_macro_f1": 0.6437033478613631,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.17687074829931973,
+     "TCP": 0.12297546012269939,
+     "UDP": 0.31443755535872453
+    },
+    "benign_false_alarm_worst_protocol": 0.31443755535872453
+   },
+   "class+protocol@0.05": {
+    "unknown_recall": 0.0461125,
+    "unknown_as_benign": 0.0003125,
+    "unknown_alerted": 0.9996875,
+    "benign_false_alarm": 0.20464275267902252,
+    "benign_false_unknown": 0.0996888877070758,
+    "known_attack_false_unknown": 0.04638047874452378,
+    "known_attack_acc": 0.933491254870556,
+    "openset_macro_f1": 0.640652422244432,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.22448979591836735,
+     "TCP": 0.18745398773006136,
+     "UDP": 0.32683790965456155
+    },
+    "benign_false_alarm_worst_protocol": 0.32683790965456155
+   },
+   "class+protocol@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.1173983566889143,
+     "unknown_recall": 0.0064125,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.005590642521105884,
+     "worst_protocol_known_false_unknown": 0.03177257525083612
+    },
+    "0.01": {
+     "benign_false_alarm": 0.1467014119711756,
+     "unknown_recall": 0.0111,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.01498356641103306,
+     "worst_protocol_known_false_unknown": 0.04013377926421405
+    },
+    "0.02": {
+     "benign_false_alarm": 0.182598984231659,
+     "unknown_recall": 0.0216,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.02937101243797126,
+     "worst_protocol_known_false_unknown": 0.07525083612040134
+    },
+    "0.05": {
+     "benign_false_alarm": 0.20464275267902252,
+     "unknown_recall": 0.0461125,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.057147000064445445,
+     "worst_protocol_known_false_unknown": 0.15384615384615385
+    },
+    "0.1": {
+     "benign_false_alarm": 0.2338394447842157,
+     "unknown_recall": 0.0959875,
+     "unknown_alerted": 0.9997,
+     "known_false_unknown": 0.11016412107151297,
+     "worst_protocol_known_false_unknown": 0.2040133779264214
+    },
+    "0.2": {
+     "benign_false_alarm": 0.2874198952322706,
+     "unknown_recall": 0.204475,
+     "unknown_alerted": 0.999775,
+     "known_false_unknown": 0.18914738673712703,
+     "worst_protocol_known_false_unknown": 0.30434782608695654
+    }
+   }
+  },
+  "MSP": {
+   "auroc": 0.43198229200232013,
+   "auprc": 0.2524595660303007,
+   "tpr_at_5fpr_benign": 0.0002125,
+   "tpr_at_5fpr_known": 0.0008375,
+   "class@0.01": {
+    "unknown_recall": 0.0195375,
+    "unknown_as_benign": 0.00025,
+    "unknown_alerted": 0.99975,
+    "benign_false_alarm": 0.13024171031988727,
+    "benign_false_unknown": 0.024357167548594676,
+    "known_attack_false_unknown": 0.00805534432054483,
+    "known_attack_acc": 0.9724489727248867,
+    "openset_macro_f1": 0.6511828022402143,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.22448979591836735,
+     "TCP": 0.08788343558282209,
+     "UDP": 0.42604074402125774
+    },
+    "benign_false_alarm_worst_protocol": 0.42604074402125774
+   },
+   "class@0.05": {
+    "unknown_recall": 0.0610625,
+    "unknown_as_benign": 0.0001875,
+    "unknown_alerted": 0.9998125,
+    "benign_false_alarm": 0.18267875661446006,
+    "benign_false_unknown": 0.09378573137979632,
+    "known_attack_false_unknown": 0.05045862298700512,
+    "known_attack_acc": 0.9338142761966931,
+    "openset_macro_f1": 0.6558316457827292,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.2494331065759637,
+     "TCP": 0.12542944785276072,
+     "UDP": 0.5892382639503986
+    },
+    "benign_false_alarm_worst_protocol": 0.5892382639503986
+   },
+   "class@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.12013720849841784,
+     "unknown_recall": 0.01205,
+     "unknown_alerted": 0.9997375,
+     "known_false_unknown": 0.005381194818586067,
+     "worst_protocol_known_false_unknown": 0.07692307692307693
+    },
+    "0.01": {
+     "benign_false_alarm": 0.13024171031988727,
+     "unknown_recall": 0.0195375,
+     "unknown_alerted": 0.99975,
+     "known_false_unknown": 0.011347769113445469,
+     "worst_protocol_known_false_unknown": 0.10535117056856187
+    },
+    "0.02": {
+     "benign_false_alarm": 0.14486664716675088,
+     "unknown_recall": 0.031325,
+     "unknown_alerted": 0.999775,
+     "known_false_unknown": 0.02087495435114176,
+     "worst_protocol_known_false_unknown": 0.12207357859531773
+    },
+    "0.05": {
+     "benign_false_alarm": 0.18267875661446006,
+     "unknown_recall": 0.0610625,
+     "unknown_alerted": 0.9998125,
+     "known_false_unknown": 0.05920925436617903,
+     "worst_protocol_known_false_unknown": 0.1956521739130435
+    },
+    "0.1": {
+     "benign_false_alarm": 0.23742920201026405,
+     "unknown_recall": 0.088675,
+     "unknown_alerted": 0.9998875,
+     "known_false_unknown": 0.11574402268479732,
+     "worst_protocol_known_false_unknown": 0.23745819397993312
+    },
+    "0.2": {
+     "benign_false_alarm": 0.349110537931768,
+     "unknown_recall": 0.249025,
+     "unknown_alerted": 1.0,
+     "known_false_unknown": 0.2169394857253335,
+     "worst_protocol_known_false_unknown": 0.3712374581939799
+    }
+   },
+   "class+protocol@0.01": {
+    "unknown_recall": 0.0154125,
+    "unknown_as_benign": 0.00025,
+    "unknown_alerted": 0.99975,
+    "benign_false_alarm": 0.13274124498098758,
+    "benign_false_unknown": 0.04206663653043317,
+    "known_attack_false_unknown": 0.006830555125608188,
+    "known_attack_acc": 0.9736468434759786,
+    "openset_macro_f1": 0.6532786674525909,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.1927437641723356,
+     "TCP": 0.08806748466257669,
+     "UDP": 0.44862710363153235
+    },
+    "benign_false_alarm_worst_protocol": 0.44862710363153235
+   },
+   "class+protocol@0.05": {
+    "unknown_recall": 0.0489375,
+    "unknown_as_benign": 0.0001875,
+    "unknown_alerted": 0.9998125,
+    "benign_false_alarm": 0.1768021910814476,
+    "benign_false_unknown": 0.10006115882681416,
+    "known_attack_false_unknown": 0.03887023291183537,
+    "known_attack_acc": 0.9456180138226209,
+    "openset_macro_f1": 0.6568982034854811,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.23129251700680273,
+     "TCP": 0.1258282208588957,
+     "UDP": 0.5391939769707705
+    },
+    "benign_false_alarm_worst_protocol": 0.5391939769707705
+   },
+   "class+protocol@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.11838221607679421,
+     "unknown_recall": 0.0099125,
+     "unknown_alerted": 0.9997375,
+     "known_false_unknown": 0.007878455887091577,
+     "worst_protocol_known_false_unknown": 0.03526571870403199
+    },
+    "0.01": {
+     "benign_false_alarm": 0.13274124498098758,
+     "unknown_recall": 0.0154125,
+     "unknown_alerted": 0.99975,
+     "known_false_unknown": 0.013947068806255505,
+     "worst_protocol_known_false_unknown": 0.055972541771960926
+    },
+    "0.02": {
+     "benign_false_alarm": 0.1448134655782168,
+     "unknown_recall": 0.0254375,
+     "unknown_alerted": 0.999775,
+     "known_false_unknown": 0.022432385985263474,
+     "worst_protocol_known_false_unknown": 0.07339795571983555
+    },
+    "0.05": {
+     "benign_false_alarm": 0.1768021910814476,
+     "unknown_recall": 0.0489375,
+     "unknown_alerted": 0.9998125,
+     "known_false_unknown": 0.051228759854782924,
+     "worst_protocol_known_false_unknown": 0.10134650925960849
+    },
+    "0.1": {
+     "benign_false_alarm": 0.22434653123088788,
+     "unknown_recall": 0.0690625,
+     "unknown_alerted": 0.9998875,
+     "known_false_unknown": 0.09544370690210736,
+     "worst_protocol_known_false_unknown": 0.16220735785953178
+    },
+    "0.2": {
+     "benign_false_alarm": 0.33991012311537744,
+     "unknown_recall": 0.096125,
+     "unknown_alerted": 1.0,
+     "known_false_unknown": 0.17754183583596486,
+     "worst_protocol_known_false_unknown": 0.3210702341137124
+    }
+   }
+  },
+  "Energy": {
+   "auroc": 0.33847284379632014,
+   "auprc": 0.2222591724240171,
+   "tpr_at_5fpr_benign": 0.000575,
+   "tpr_at_5fpr_known": 0.00065,
+   "class@0.01": {
+    "unknown_recall": 0.018275,
+    "unknown_as_benign": 7.5e-05,
+    "unknown_alerted": 0.999925,
+    "benign_false_alarm": 0.11691972239210785,
+    "benign_false_unknown": 0.008455872576913872,
+    "known_attack_false_unknown": 0.005080856275698702,
+    "known_attack_acc": 0.9754772976574224,
+    "openset_macro_f1": 0.6521590052678392,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.2018140589569161,
+     "TCP": 0.08819018404907976,
+     "UDP": 0.3151018600531444
+    },
+    "benign_false_alarm_worst_protocol": 0.3151018600531444
+   },
+   "class@0.05": {
+    "unknown_recall": 0.16705,
+    "unknown_as_benign": 7.5e-05,
+    "unknown_alerted": 0.999925,
+    "benign_false_alarm": 0.15055707713989416,
+    "benign_false_unknown": 0.047677294120775385,
+    "known_attack_false_unknown": 0.044233732847904064,
+    "known_attack_acc": 0.9399516813932987,
+    "openset_macro_f1": 0.6861973232221358,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.22675736961451248,
+     "TCP": 0.12598159509202453,
+     "UDP": 0.3195305580159433
+    },
+    "benign_false_alarm_worst_protocol": 0.3195305580159433
+   },
+   "class@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.11287792166352009,
+     "unknown_recall": 0.0182625,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.0036357972975875922,
+     "worst_protocol_known_false_unknown": 0.023411371237458192
+    },
+    "0.01": {
+     "benign_false_alarm": 0.11691972239210785,
+     "unknown_recall": 0.018275,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.005762497046250349,
+     "worst_protocol_known_false_unknown": 0.04180602006688963
+    },
+    "0.02": {
+     "benign_false_alarm": 0.12468423431807908,
+     "unknown_recall": 0.1273625,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.02377499946295461,
+     "worst_protocol_known_false_unknown": 0.08695652173913043
+    },
+    "0.05": {
+     "benign_false_alarm": 0.15055707713989416,
+     "unknown_recall": 0.16705,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.044929217417456126,
+     "worst_protocol_known_false_unknown": 0.17224080267558528
+    },
+    "0.1": {
+     "benign_false_alarm": 0.21650224692211556,
+     "unknown_recall": 0.2385875,
+     "unknown_alerted": 0.99995,
+     "known_false_unknown": 0.11542716590406221,
+     "worst_protocol_known_false_unknown": 0.21070234113712374
+    },
+    "0.2": {
+     "benign_false_alarm": 0.3476746350413487,
+     "unknown_recall": 0.2948,
+     "unknown_alerted": 1.0,
+     "known_false_unknown": 0.2314665635539516,
+     "worst_protocol_known_false_unknown": 0.33277591973244147
+    }
+   },
+   "class+protocol@0.01": {
+    "unknown_recall": 0.0225375,
+    "unknown_as_benign": 7.5e-05,
+    "unknown_alerted": 0.999925,
+    "benign_false_alarm": 0.11694631318637488,
+    "benign_false_unknown": 0.008907916079453293,
+    "known_attack_false_unknown": 0.006911310457142473,
+    "known_attack_acc": 0.9736737619198235,
+    "openset_macro_f1": 0.6533486922785875,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.19727891156462585,
+     "TCP": 0.08831288343558283,
+     "UDP": 0.3148804251550044
+    },
+    "benign_false_alarm_worst_protocol": 0.3148804251550044
+   },
+   "class+protocol@0.05": {
+    "unknown_recall": 0.161,
+    "unknown_as_benign": 7.5e-05,
+    "unknown_alerted": 0.999925,
+    "benign_false_alarm": 0.1505836679341612,
+    "benign_false_unknown": 0.047943202063445635,
+    "known_attack_false_unknown": 0.04724859855851733,
+    "known_attack_acc": 0.9368829787949958,
+    "openset_macro_f1": 0.683485375072313,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.2222222222222222,
+     "TCP": 0.12613496932515336,
+     "UDP": 0.3195305580159433
+    },
+    "benign_false_alarm_worst_protocol": 0.3195305580159433
+   },
+   "class+protocol@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.11282474007498604,
+     "unknown_recall": 0.0125375,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.0037861700070889993,
+     "worst_protocol_known_false_unknown": 0.020066889632107024
+    },
+    "0.01": {
+     "benign_false_alarm": 0.11694631318637488,
+     "unknown_recall": 0.0225375,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.007314558226461301,
+     "worst_protocol_known_false_unknown": 0.023411371237458192
+    },
+    "0.02": {
+     "benign_false_alarm": 0.12447150796394288,
+     "unknown_recall": 0.0247125,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.012679641683315073,
+     "worst_protocol_known_false_unknown": 0.038461538461538464
+    },
+    "0.05": {
+     "benign_false_alarm": 0.1505836679341612,
+     "unknown_recall": 0.161,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.04738888530858628,
+     "worst_protocol_known_false_unknown": 0.07023411371237458
+    },
+    "0.1": {
+     "benign_false_alarm": 0.1981811896721355,
+     "unknown_recall": 0.186125,
+     "unknown_alerted": 0.99995,
+     "known_false_unknown": 0.08102940860561535,
+     "worst_protocol_known_false_unknown": 0.11204013377926421
+    },
+    "0.2": {
+     "benign_false_alarm": 0.3250192783258436,
+     "unknown_recall": 0.3048125,
+     "unknown_alerted": 1.0,
+     "known_false_unknown": 0.21841636055079375,
+     "worst_protocol_known_false_unknown": 0.3010033444816054
+    }
+   }
+  },
+  "AE": {
+   "auroc": 0.3811614524593994,
+   "auprc": 0.24610246218633242,
+   "tpr_at_5fpr_benign": 0.0159375,
+   "tpr_at_5fpr_known": 0.03175,
+   "class@0.01": {
+    "unknown_recall": 0.0134625,
+    "unknown_as_benign": 0.0003,
+    "unknown_alerted": 0.9997,
+    "benign_false_alarm": 0.11457973249660967,
+    "benign_false_unknown": 0.006142473475682719,
+    "known_attack_false_unknown": 0.007577541942300316,
+    "known_attack_acc": 0.9711501578093771,
+    "openset_macro_f1": 0.64841343119616,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.20408163265306123,
+     "TCP": 0.08457055214723927,
+     "UDP": 0.3195305580159433
+    },
+    "benign_false_alarm_worst_protocol": 0.3195305580159433
+   },
+   "class@0.05": {
+    "unknown_recall": 0.060675,
+    "unknown_as_benign": 0.0003,
+    "unknown_alerted": 0.9997,
+    "benign_false_alarm": 0.15943840242508045,
+    "benign_false_unknown": 0.0571436168798362,
+    "known_attack_false_unknown": 0.030787970147445776,
+    "known_attack_acc": 0.949440432848577,
+    "openset_macro_f1": 0.6551002558195504,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.28798185941043086,
+     "TCP": 0.1050920245398773,
+     "UDP": 0.5360938883968114
+    },
+    "benign_false_alarm_worst_protocol": 0.5360938883968114
+   },
+   "class@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.11194724386417422,
+     "unknown_recall": 0.007375,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.004135249511288694,
+     "worst_protocol_known_false_unknown": 0.015050167224080268
+    },
+    "0.01": {
+     "benign_false_alarm": 0.11457973249660967,
+     "unknown_recall": 0.0134625,
+     "unknown_alerted": 0.9997,
+     "known_false_unknown": 0.007287705956907478,
+     "worst_protocol_known_false_unknown": 0.028428093645484948
+    },
+    "0.02": {
+     "benign_false_alarm": 0.12045629802962214,
+     "unknown_recall": 0.0210625,
+     "unknown_alerted": 0.9997,
+     "known_false_unknown": 0.013495950677751284,
+     "worst_protocol_known_false_unknown": 0.06521739130434782
+    },
+    "0.05": {
+     "benign_false_alarm": 0.15943840242508045,
+     "unknown_recall": 0.060675,
+     "unknown_alerted": 0.9997,
+     "known_false_unknown": 0.03611093209598075,
+     "worst_protocol_known_false_unknown": 0.2040133779264214
+    },
+    "0.1": {
+     "benign_false_alarm": 0.21357725955274284,
+     "unknown_recall": 0.1331875,
+     "unknown_alerted": 0.9997125,
+     "known_false_unknown": 0.07329595497411441,
+     "worst_protocol_known_false_unknown": 0.3879598662207358
+    },
+    "0.2": {
+     "benign_false_alarm": 0.31810567181641713,
+     "unknown_recall": 0.241025,
+     "unknown_alerted": 0.999775,
+     "known_false_unknown": 0.15795041996949583,
+     "worst_protocol_known_false_unknown": 0.6187290969899666
+    }
+   },
+   "class+protocol@0.01": {
+    "unknown_recall": 0.0118875,
+    "unknown_as_benign": 0.0003,
+    "unknown_alerted": 0.9997,
+    "benign_false_alarm": 0.11444677852527455,
+    "benign_false_unknown": 0.006195655064216768,
+    "known_attack_false_unknown": 0.007644838051912219,
+    "known_attack_acc": 0.9710895913107264,
+    "openset_macro_f1": 0.6477743545484141,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.17913832199546487,
+     "TCP": 0.0853680981595092,
+     "UDP": 0.3170947741364039
+    },
+    "benign_false_alarm_worst_protocol": 0.3170947741364039
+   },
+   "class+protocol@0.05": {
+    "unknown_recall": 0.051575,
+    "unknown_as_benign": 0.0003,
+    "unknown_alerted": 0.9997,
+    "benign_false_alarm": 0.13603850347009866,
+    "benign_false_unknown": 0.03494030366687053,
+    "known_attack_false_unknown": 0.0290315416865751,
+    "known_attack_acc": 0.9511430244217581,
+    "openset_macro_f1": 0.6545662071318237,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.21315192743764172,
+     "TCP": 0.10815950920245399,
+     "UDP": 0.32905225863596105
+    },
+    "benign_false_alarm_worst_protocol": 0.32905225863596105
+   },
+   "class+protocol@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.111707926715771,
+     "unknown_recall": 0.0061,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.004151360873020988,
+     "worst_protocol_known_false_unknown": 0.03177257525083612
+    },
+    "0.01": {
+     "benign_false_alarm": 0.11444677852527455,
+     "unknown_recall": 0.0118875,
+     "unknown_alerted": 0.9997,
+     "known_false_unknown": 0.007352151403836652,
+     "worst_protocol_known_false_unknown": 0.05016722408026756
+    },
+    "0.02": {
+     "benign_false_alarm": 0.11917993990480495,
+     "unknown_recall": 0.020625,
+     "unknown_alerted": 0.9997,
+     "known_false_unknown": 0.01293742347103177,
+     "worst_protocol_known_false_unknown": 0.07357859531772576
+    },
+    "0.05": {
+     "benign_false_alarm": 0.13603850347009866,
+     "unknown_recall": 0.051575,
+     "unknown_alerted": 0.9997,
+     "known_false_unknown": 0.03022491460978282,
+     "worst_protocol_known_false_unknown": 0.10869565217391304
+    },
+    "0.1": {
+     "benign_false_alarm": 0.16911745153827745,
+     "unknown_recall": 0.1146625,
+     "unknown_alerted": 0.9997125,
+     "known_false_unknown": 0.06529397864707526,
+     "worst_protocol_known_false_unknown": 0.1505016722408027
+    },
+    "0.2": {
+     "benign_false_alarm": 0.27965538330629935,
+     "unknown_recall": 0.2518875,
+     "unknown_alerted": 0.999775,
+     "known_false_unknown": 0.15582909067474382,
+     "worst_protocol_known_false_unknown": 0.2725752508361204
+    }
+   }
+  },
+  "DeepSVDD": {
+   "auroc": 0.5406016440973341,
+   "auprc": 0.3146024369977401,
+   "tpr_at_5fpr_benign": 0.004625,
+   "tpr_at_5fpr_known": 0.02005,
+   "class@0.01": {
+    "unknown_recall": 0.0069625,
+    "unknown_as_benign": 0.00025,
+    "unknown_alerted": 0.99975,
+    "benign_false_alarm": 0.11702608556917594,
+    "benign_false_unknown": 0.008987688462254367,
+    "known_attack_false_unknown": 0.007247791005201989,
+    "known_attack_acc": 0.9715472048560873,
+    "openset_macro_f1": 0.6460386307977041,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.26303854875283444,
+     "TCP": 0.0849079754601227,
+     "UDP": 0.3299379982285208
+    },
+    "benign_false_alarm_worst_protocol": 0.3299379982285208
+   },
+   "class@0.05": {
+    "unknown_recall": 0.0264625,
+    "unknown_as_benign": 0.0001125,
+    "unknown_alerted": 0.9998875,
+    "benign_false_alarm": 0.2259951604754434,
+    "benign_false_unknown": 0.1229824234849895,
+    "known_attack_false_unknown": 0.030236142048628168,
+    "known_attack_acc": 0.9504835225475615,
+    "openset_macro_f1": 0.6350639626629274,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.5668934240362812,
+     "TCP": 0.19699386503067484,
+     "UDP": 0.39725420726306465
+    },
+    "benign_false_alarm_worst_protocol": 0.5668934240362812
+   },
+   "class@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.11269178610365091,
+     "unknown_recall": 0.004125,
+     "unknown_alerted": 0.999725,
+     "known_false_unknown": 0.004489699469399154,
+     "worst_protocol_known_false_unknown": 0.03678929765886288
+    },
+    "0.01": {
+     "benign_false_alarm": 0.11702608556917594,
+     "unknown_recall": 0.0069625,
+     "unknown_alerted": 0.99975,
+     "known_false_unknown": 0.007599192283731821,
+     "worst_protocol_known_false_unknown": 0.07525083612040134
+    },
+    "0.02": {
+     "benign_false_alarm": 0.16276225170845854,
+     "unknown_recall": 0.0104125,
+     "unknown_alerted": 0.99975,
+     "known_false_unknown": 0.02106829069192928,
+     "worst_protocol_known_false_unknown": 0.13879598662207357
+    },
+    "0.05": {
+     "benign_false_alarm": 0.2259951604754434,
+     "unknown_recall": 0.0264625,
+     "unknown_alerted": 0.9998875,
+     "known_false_unknown": 0.048967798758351055,
+     "worst_protocol_known_false_unknown": 0.4013377926421405
+    },
+    "0.1": {
+     "benign_false_alarm": 0.25386231286728533,
+     "unknown_recall": 0.0559625,
+     "unknown_alerted": 0.99995,
+     "known_false_unknown": 0.09057807565895469,
+     "worst_protocol_known_false_unknown": 0.5250836120401338
+    },
+    "0.2": {
+     "benign_false_alarm": 0.34171829712553514,
+     "unknown_recall": 0.107525,
+     "unknown_alerted": 0.9999625,
+     "known_false_unknown": 0.16860540052845266,
+     "worst_protocol_known_false_unknown": 0.705685618729097
+    }
+   },
+   "class+protocol@0.01": {
+    "unknown_recall": 0.0077125,
+    "unknown_as_benign": 0.00025,
+    "unknown_alerted": 0.99975,
+    "benign_false_alarm": 0.11407450740553621,
+    "benign_false_unknown": 0.006169064269949743,
+    "known_attack_false_unknown": 0.007759241438252454,
+    "known_attack_acc": 0.9711501578093771,
+    "openset_macro_f1": 0.6465525521729715,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.17687074829931973,
+     "TCP": 0.0854601226993865,
+     "UDP": 0.31355181576616475
+    },
+    "benign_false_alarm_worst_protocol": 0.31355181576616475
+   },
+   "class+protocol@0.05": {
+    "unknown_recall": 0.0387875,
+    "unknown_as_benign": 0.0001125,
+    "unknown_alerted": 0.9998875,
+    "benign_false_alarm": 0.21631611136224638,
+    "benign_false_unknown": 0.11261201372084984,
+    "known_attack_false_unknown": 0.03767909177170468,
+    "known_attack_acc": 0.9427310107202702,
+    "openset_macro_f1": 0.6395075416785377,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.21541950113378686,
+     "TCP": 0.19763803680981595,
+     "UDP": 0.3514171833480957
+    },
+    "benign_false_alarm_worst_protocol": 0.3514171833480957
+   },
+   "class+protocol@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.11282474007498604,
+     "unknown_recall": 0.00435,
+     "unknown_alerted": 0.9997375,
+     "known_false_unknown": 0.004602479001525209,
+     "worst_protocol_known_false_unknown": 0.013377926421404682
+    },
+    "0.01": {
+     "benign_false_alarm": 0.11407450740553621,
+     "unknown_recall": 0.0077125,
+     "unknown_alerted": 0.99975,
+     "known_false_unknown": 0.0074380786664088845,
+     "worst_protocol_known_false_unknown": 0.023411371237458192
+    },
+    "0.02": {
+     "benign_false_alarm": 0.15925226686521127,
+     "unknown_recall": 0.017225,
+     "unknown_alerted": 0.9997875,
+     "known_false_unknown": 0.02202423148804537,
+     "worst_protocol_known_false_unknown": 0.0451505016722408
+    },
+    "0.05": {
+     "benign_false_alarm": 0.21631611136224638,
+     "unknown_recall": 0.0387875,
+     "unknown_alerted": 0.9998875,
+     "known_false_unknown": 0.05281304375845847,
+     "worst_protocol_known_false_unknown": 0.0903010033444816
+    },
+    "0.1": {
+     "benign_false_alarm": 0.24753370383173345,
+     "unknown_recall": 0.08995,
+     "unknown_alerted": 0.99995,
+     "known_false_unknown": 0.09345663895512449,
+     "worst_protocol_known_false_unknown": 0.13879598662207357
+    },
+    "0.2": {
+     "benign_false_alarm": 0.3298588028824421,
+     "unknown_recall": 0.1771,
+     "unknown_alerted": 0.9999625,
+     "known_false_unknown": 0.186548087044317,
+     "worst_protocol_known_false_unknown": 0.22240802675585283
+    }
+   }
+  },
+  "IsoForest": {
+   "auroc": 0.540222374687171,
+   "auprc": 0.304029044304415,
+   "tpr_at_5fpr_benign": 0.0,
+   "tpr_at_5fpr_known": 0.0028375,
+   "class@0.01": {
+    "unknown_recall": 0.0035875,
+    "unknown_as_benign": 0.0003125,
+    "unknown_alerted": 0.9996875,
+    "benign_false_alarm": 0.14616959608583507,
+    "benign_false_unknown": 0.03778551865344218,
+    "known_attack_false_unknown": 0.005464444100486551,
+    "known_attack_acc": 0.9730815561552386,
+    "openset_macro_f1": 0.6426779595308093,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.21541950113378686,
+     "TCP": 0.1147239263803681,
+     "UDP": 0.36581045172719223
+    },
+    "benign_false_alarm_worst_protocol": 0.36581045172719223
+   },
+   "class@0.05": {
+    "unknown_recall": 0.0267625,
+    "unknown_as_benign": 0.0003125,
+    "unknown_alerted": 0.9996875,
+    "benign_false_alarm": 0.2162097481851783,
+    "benign_false_unknown": 0.10942111840880688,
+    "known_attack_false_unknown": 0.028089396152008454,
+    "known_attack_acc": 0.9512910758629044,
+    "openset_macro_f1": 0.6359970150512294,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.528344671201814,
+     "TCP": 0.1791717791411043,
+     "UDP": 0.4532772364924712
+    },
+    "benign_false_alarm_worst_protocol": 0.528344671201814
+   },
+   "class@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.11279814928071902,
+     "unknown_recall": 0.0021625,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.003222272346458723,
+     "worst_protocol_known_false_unknown": 0.17224080267558528
+    },
+    "0.01": {
+     "benign_false_alarm": 0.14616959608583507,
+     "unknown_recall": 0.0035875,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.011992223582737212,
+     "worst_protocol_known_false_unknown": 0.2140468227424749
+    },
+    "0.02": {
+     "benign_false_alarm": 0.20916318770441672,
+     "unknown_recall": 0.007475,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.02904341474941462,
+     "worst_protocol_known_false_unknown": 0.2725752508361204
+    },
+    "0.05": {
+     "benign_false_alarm": 0.2162097481851783,
+     "unknown_recall": 0.0267625,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.04451569246632726,
+     "worst_protocol_known_false_unknown": 0.5719063545150501
+    },
+    "0.1": {
+     "benign_false_alarm": 0.23679102294785545,
+     "unknown_recall": 0.0531625,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.07258168460398273,
+     "worst_protocol_known_false_unknown": 0.9648829431438127
+    },
+    "0.2": {
+     "benign_false_alarm": 0.34958917222857444,
+     "unknown_recall": 0.2014875,
+     "unknown_alerted": 0.9997,
+     "known_false_unknown": 0.15924469936199007,
+     "worst_protocol_known_false_unknown": 0.9765886287625418
+    }
+   },
+   "class+protocol@0.01": {
+    "unknown_recall": 0.005225,
+    "unknown_as_benign": 0.0003125,
+    "unknown_alerted": 0.9996875,
+    "benign_false_alarm": 0.1934480282926051,
+    "benign_false_unknown": 0.08490440609461004,
+    "known_attack_false_unknown": 0.0074833273888436505,
+    "known_attack_acc": 0.9709078918147742,
+    "openset_macro_f1": 0.6376156916576515,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.18820861678004536,
+     "TCP": 0.17690184049079755,
+     "UDP": 0.3133303808680248
+    },
+    "benign_false_alarm_worst_protocol": 0.3133303808680248
+   },
+   "class+protocol@0.05": {
+    "unknown_recall": 0.0403375,
+    "unknown_as_benign": 0.0003125,
+    "unknown_alerted": 0.9996875,
+    "benign_false_alarm": 0.1996702741510889,
+    "benign_false_unknown": 0.09219028372377483,
+    "known_attack_false_unknown": 0.03131287980241862,
+    "known_attack_acc": 0.9477714893302018,
+    "openset_macro_f1": 0.6435322430170171,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.21315192743764172,
+     "TCP": 0.18368098159509202,
+     "UDP": 0.31377325066430467
+    },
+    "benign_false_alarm_worst_protocol": 0.31377325066430467
+   },
+   "class+protocol@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.1660595101975696,
+     "unknown_recall": 0.00345,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.01452170737470731,
+     "worst_protocol_known_false_unknown": 0.06856187290969899
+    },
+    "0.01": {
+     "benign_false_alarm": 0.1934480282926051,
+     "unknown_recall": 0.005225,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.023119804085841335,
+     "worst_protocol_known_false_unknown": 0.08695652173913043
+    },
+    "0.02": {
+     "benign_false_alarm": 0.1947243864174223,
+     "unknown_recall": 0.00795,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.029510644239651135,
+     "worst_protocol_known_false_unknown": 0.10535117056856187
+    },
+    "0.05": {
+     "benign_false_alarm": 0.1996702741510889,
+     "unknown_recall": 0.0403375,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.043608085755408046,
+     "worst_protocol_known_false_unknown": 0.13377926421404682
+    },
+    "0.1": {
+     "benign_false_alarm": 0.21820405775520516,
+     "unknown_recall": 0.1109125,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.07185667332602952,
+     "worst_protocol_known_false_unknown": 0.19732441471571907
+    },
+    "0.2": {
+     "benign_false_alarm": 0.2842289999202276,
+     "unknown_recall": 0.246625,
+     "unknown_alerted": 0.9997125,
+     "known_false_unknown": 0.1383267813795622,
+     "worst_protocol_known_false_unknown": 0.29264214046822745
+    }
+   }
+  },
+  "RF-MSP": {
+   "auroc": 0.5057147585108268,
+   "auprc": 0.29148631286208704,
+   "tpr_at_5fpr_benign": 0.00075,
+   "tpr_at_5fpr_known": 0.003425,
+   "class@0.01": {
+    "unknown_recall": 0.0548125,
+    "unknown_as_benign": 0.0003375,
+    "unknown_alerted": 0.9996625,
+    "benign_false_alarm": 0.061025872842821814,
+    "benign_false_unknown": 0.022602175126971043,
+    "known_attack_false_unknown": 0.009199378183947187,
+    "known_attack_acc": 0.9752081132189748,
+    "openset_macro_f1": 0.6956340604169954,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.04308390022675737,
+     "TCP": 0.00549079754601227,
+     "UDP": 0.4639061116031887
+    },
+    "benign_false_alarm_worst_protocol": 0.4639061116031887
+   },
+   "class@0.05": {
+    "unknown_recall": 0.1568125,
+    "unknown_as_benign": 0.0001375,
+    "unknown_alerted": 0.9998625,
+    "benign_false_alarm": 0.12401946446140347,
+    "benign_false_unknown": 0.09623208445236259,
+    "known_attack_false_unknown": 0.03969124544910059,
+    "known_attack_acc": 0.9526773757209096,
+    "openset_macro_f1": 0.7174648090285931,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.09523809523809523,
+     "TCP": 0.03245398773006135,
+     "UDP": 0.7867581930912312
+    },
+    "benign_false_alarm_worst_protocol": 0.7867581930912312
+   },
+   "class@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.05001728401627357,
+     "unknown_recall": 0.0231625,
+     "unknown_alerted": 0.9996,
+     "known_false_unknown": 0.005671199329767352,
+     "worst_protocol_known_false_unknown": 0.019122694527213064
+    },
+    "0.01": {
+     "benign_false_alarm": 0.061025872842821814,
+     "unknown_recall": 0.0548125,
+     "unknown_alerted": 0.9996625,
+     "known_false_unknown": 0.01190629632016498,
+     "worst_protocol_known_false_unknown": 0.03816995436201109
+    },
+    "0.02": {
+     "benign_false_alarm": 0.08338873082138963,
+     "unknown_recall": 0.1567125,
+     "unknown_alerted": 0.999775,
+     "known_false_unknown": 0.024827608429464458,
+     "worst_protocol_known_false_unknown": 0.07577414853090937
+    },
+    "0.05": {
+     "benign_false_alarm": 0.12401946446140347,
+     "unknown_recall": 0.1568125,
+     "unknown_alerted": 0.9998625,
+     "known_false_unknown": 0.051110609868746104,
+     "worst_protocol_known_false_unknown": 0.13472636065326443
+    },
+    "0.1": {
+     "benign_false_alarm": 0.171856303347781,
+     "unknown_recall": 0.1569,
+     "unknown_alerted": 0.99995,
+     "known_false_unknown": 0.07912289746729394,
+     "worst_protocol_known_false_unknown": 0.22073578595317725
+    },
+    "0.2": {
+     "benign_false_alarm": 0.24838460924827824,
+     "unknown_recall": 0.15695,
+     "unknown_alerted": 1.0,
+     "known_false_unknown": 0.10330605142746666,
+     "worst_protocol_known_false_unknown": 0.38127090301003347
+    }
+   },
+   "class+protocol@0.01": {
+    "unknown_recall": 0.0304125,
+    "unknown_as_benign": 0.0002875,
+    "unknown_alerted": 0.9997125,
+    "benign_false_alarm": 0.047092296646900844,
+    "benign_false_unknown": 0.01241790092270056,
+    "known_attack_false_unknown": 0.008815790359159336,
+    "known_attack_acc": 0.9755176753231896,
+    "openset_macro_f1": 0.6904776122560579,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.04308390022675737,
+     "TCP": 0.007024539877300614,
+     "UDP": 0.33724534986713905
+    },
+    "benign_false_alarm_worst_protocol": 0.33724534986713905
+   },
+   "class+protocol@0.05": {
+    "unknown_recall": 0.1568375,
+    "unknown_as_benign": 0.0001125,
+    "unknown_alerted": 0.9998875,
+    "benign_false_alarm": 0.08974393065120854,
+    "benign_false_unknown": 0.06924242827133247,
+    "known_attack_false_unknown": 0.039280739180467976,
+    "known_attack_acc": 0.9529532897703183,
+    "openset_macro_f1": 0.7259597739710673,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.07256235827664399,
+     "TCP": 0.04254601226993865,
+     "UDP": 0.4320194862710363
+    },
+    "benign_false_alarm_worst_protocol": 0.4320194862710363
+   },
+   "class+protocol@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.04190709176483102,
+     "unknown_recall": 0.015525,
+     "unknown_alerted": 0.9996,
+     "known_false_unknown": 0.004274881312968572,
+     "worst_protocol_known_false_unknown": 0.006864557009768793
+    },
+    "0.01": {
+     "benign_false_alarm": 0.047092296646900844,
+     "unknown_recall": 0.0304125,
+     "unknown_alerted": 0.9997125,
+     "known_false_unknown": 0.009543296599428583,
+     "worst_protocol_known_false_unknown": 0.018745521065137858
+    },
+    "0.02": {
+     "benign_false_alarm": 0.05778179594224479,
+     "unknown_recall": 0.0571375,
+     "unknown_alerted": 0.999825,
+     "known_false_unknown": 0.018361581920903956,
+     "worst_protocol_known_false_unknown": 0.030249311658431713
+    },
+    "0.05": {
+     "benign_false_alarm": 0.08974393065120854,
+     "unknown_recall": 0.1568375,
+     "unknown_alerted": 0.9998875,
+     "known_false_unknown": 0.045332001460763466,
+     "worst_protocol_known_false_unknown": 0.06023460189341078
+    },
+    "0.1": {
+     "benign_false_alarm": 0.1444677852527455,
+     "unknown_recall": 0.1569125,
+     "unknown_alerted": 0.9999625,
+     "known_false_unknown": 0.07361281175484952,
+     "worst_protocol_known_false_unknown": 0.10869565217391304
+    },
+    "0.2": {
+     "benign_false_alarm": 0.2482250644826761,
+     "unknown_recall": 0.15695,
+     "unknown_alerted": 1.0,
+     "known_false_unknown": 0.1004811926704045,
+     "worst_protocol_known_false_unknown": 0.19063545150501673
+    }
+   }
+  },
+  "XGB-MSP": {
+   "auroc": 0.2977868965959377,
+   "auprc": 0.21779380269830115,
+   "tpr_at_5fpr_benign": 0.00045,
+   "tpr_at_5fpr_known": 0.0012375,
+   "class@0.01": {
+    "unknown_recall": 0.0368,
+    "unknown_as_benign": 0.000375,
+    "unknown_alerted": 0.999625,
+    "benign_false_alarm": 0.07043901401334858,
+    "benign_false_unknown": 0.0135347142819156,
+    "known_attack_false_unknown": 0.007994777821894117,
+    "known_attack_acc": 0.9783912192036178,
+    "openset_macro_f1": 0.679258390320686,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.047619047619047616,
+     "TCP": 0.005061349693251534,
+     "UDP": 0.5449512843224092
+    },
+    "benign_false_alarm_worst_protocol": 0.5449512843224092
+   },
+   "class@0.05": {
+    "unknown_recall": 0.17405,
+    "unknown_as_benign": 0.0002375,
+    "unknown_alerted": 0.9997625,
+    "benign_false_alarm": 0.11835562528252719,
+    "benign_false_unknown": 0.06775334379237907,
+    "known_attack_false_unknown": 0.044045303740990735,
+    "known_attack_acc": 0.948908793582643,
+    "openset_macro_f1": 0.7107487798110371,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.07482993197278912,
+     "TCP": 0.03153374233128834,
+     "UDP": 0.7491142604074402
+    },
+    "benign_false_alarm_worst_protocol": 0.7491142604074402
+   },
+   "class@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.06397745100646156,
+     "unknown_recall": 0.0154625,
+     "unknown_alerted": 0.9996125,
+     "known_false_unknown": 0.004779703980580439,
+     "worst_protocol_known_false_unknown": 0.011705685618729096
+    },
+    "0.01": {
+     "benign_false_alarm": 0.07043901401334858,
+     "unknown_recall": 0.0368,
+     "unknown_alerted": 0.999625,
+     "known_false_unknown": 0.00911366028656742,
+     "worst_protocol_known_false_unknown": 0.022743559763135066
+    },
+    "0.02": {
+     "benign_false_alarm": 0.08522349562581434,
+     "unknown_recall": 0.0821875,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.019897531739382614,
+     "worst_protocol_known_false_unknown": 0.051839464882943144
+    },
+    "0.05": {
+     "benign_false_alarm": 0.11835562528252719,
+     "unknown_recall": 0.17405,
+     "unknown_alerted": 0.9997625,
+     "known_false_unknown": 0.04883353741058194,
+     "worst_protocol_known_false_unknown": 0.1505016722408027
+    },
+    "0.1": {
+     "benign_false_alarm": 0.17307947988406414,
+     "unknown_recall": 0.22665,
+     "unknown_alerted": 0.999875,
+     "known_false_unknown": 0.09680780219544156,
+     "worst_protocol_known_false_unknown": 0.26421404682274247
+    },
+    "0.2": {
+     "benign_false_alarm": 0.28220809955593373,
+     "unknown_recall": 0.259725,
+     "unknown_alerted": 1.0,
+     "known_false_unknown": 0.18438916457218965,
+     "worst_protocol_known_false_unknown": 0.42474916387959866
+    }
+   },
+   "class+protocol@0.01": {
+    "unknown_recall": 0.02265,
+    "unknown_as_benign": 0.00035,
+    "unknown_alerted": 0.99965,
+    "benign_false_alarm": 0.062142686202036855,
+    "benign_false_unknown": 0.006488153801154041,
+    "known_attack_false_unknown": 0.008243773427458159,
+    "known_attack_acc": 0.9782229789295881,
+    "openset_macro_f1": 0.675682238219816,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.04081632653061224,
+     "TCP": 0.005828220858895706,
+     "UDP": 0.4712134632418069
+    },
+    "benign_false_alarm_worst_protocol": 0.4712134632418069
+   },
+   "class+protocol@0.05": {
+    "unknown_recall": 0.1214375,
+    "unknown_as_benign": 0.000225,
+    "unknown_alerted": 0.999775,
+    "benign_false_alarm": 0.09625867524662962,
+    "benign_false_unknown": 0.047650703326508365,
+    "known_attack_false_unknown": 0.04043823226579271,
+    "known_attack_acc": 0.9521726548988203,
+    "openset_macro_f1": 0.699436428701178,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.07482993197278912,
+     "TCP": 0.037576687116564415,
+     "UDP": 0.5219220549158547
+    },
+    "benign_false_alarm_worst_protocol": 0.5219220549158547
+   },
+   "class+protocol@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.059563379158135456,
+     "unknown_recall": 0.012125,
+     "unknown_alerted": 0.999625,
+     "known_false_unknown": 0.0043769199372730985,
+     "worst_protocol_known_false_unknown": 0.006688963210702341
+    },
+    "0.01": {
+     "benign_false_alarm": 0.062142686202036855,
+     "unknown_recall": 0.02265,
+     "unknown_alerted": 0.99965,
+     "known_false_unknown": 0.007889196794913107,
+     "worst_protocol_known_false_unknown": 0.013377926421404682
+    },
+    "0.02": {
+     "benign_false_alarm": 0.07059855877895073,
+     "unknown_recall": 0.0491875,
+     "unknown_alerted": 0.9996875,
+     "known_false_unknown": 0.016986745719748234,
+     "worst_protocol_known_false_unknown": 0.048494983277591976
+    },
+    "0.05": {
+     "benign_false_alarm": 0.09625867524662962,
+     "unknown_recall": 0.1214375,
+     "unknown_alerted": 0.999775,
+     "known_false_unknown": 0.04189491095787416,
+     "worst_protocol_known_false_unknown": 0.12374581939799331
+    },
+    "0.1": {
+     "benign_false_alarm": 0.15547637407929374,
+     "unknown_recall": 0.2024625,
+     "unknown_alerted": 0.999925,
+     "known_false_unknown": 0.09119567785869262,
+     "worst_protocol_known_false_unknown": 0.19732441471571907
+    },
+    "0.2": {
+     "benign_false_alarm": 0.27933629377509506,
+     "unknown_recall": 0.2897125,
+     "unknown_alerted": 1.0,
+     "known_false_unknown": 0.18597881892977594,
+     "worst_protocol_known_false_unknown": 0.25585284280936454
+    }
+   }
+  },
+  "AB": {
+   "auroc": 0.6283018074262637,
+   "auprc": 0.3962083653963904,
+   "tpr_at_5fpr_benign": 0.9997625,
+   "tpr_at_5fpr_known": 0.0808125,
+   "benign-only@0.01": {
+    "unknown_recall": 0.99975,
+    "unknown_as_benign": 0.000225,
+    "unknown_alerted": 0.999775,
+    "benign_false_alarm": 0.1381391762171936,
+    "benign_false_unknown": 0.0406041428457468,
+    "known_attack_false_unknown": 0.974400559903632,
+    "known_attack_acc": 0.007591001164222696,
+    "openset_macro_f1": 0.2818252528962182,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.19954648526077098,
+     "TCP": 0.08116564417177914,
+     "UDP": 0.54140832595217
+    },
+    "benign_false_alarm_worst_protocol": 0.54140832595217
+   },
+   "benign-only@0.05": {
+    "unknown_recall": 0.9998875,
+    "unknown_as_benign": 0.0001125,
+    "unknown_alerted": 0.9998875,
+    "benign_false_alarm": 0.1910814476028399,
+    "benign_false_unknown": 0.12314196825059165,
+    "known_attack_false_unknown": 0.9833778609258599,
+    "known_attack_acc": 0.003048513765419221,
+    "openset_macro_f1": 0.25805322410506953,
+    "benign_false_alarm_by_protocol": {
+     "ARP": 0.23356009070294784,
+     "TCP": 0.09800613496932516,
+     "UDP": 0.8573959255978743
+    },
+    "benign_false_alarm_worst_protocol": 0.8573959255978743
+   },
+   "benign-only@grid": {
+    "0.005": {
+     "benign_false_alarm": 0.11104315685909538,
+     "unknown_recall": 0.999725,
+     "unknown_alerted": 0.999775,
+     "known_false_unknown": 0.7750746493093597,
+     "worst_protocol_known_false_unknown": 1.0
+    },
+    "0.01": {
+     "benign_false_alarm": 0.1381391762171936,
+     "unknown_recall": 0.99975,
+     "unknown_alerted": 0.999775,
+     "known_false_unknown": 0.7858048162230672,
+     "worst_protocol_known_false_unknown": 1.0
+    },
+    "0.02": {
+     "benign_false_alarm": 0.17081926237136702,
+     "unknown_recall": 0.99985,
+     "unknown_alerted": 0.9998625,
+     "known_false_unknown": 0.7990000214818156,
+     "worst_protocol_known_false_unknown": 1.0
+    },
+    "0.05": {
+     "benign_false_alarm": 0.1910814476028399,
+     "unknown_recall": 0.9998875,
+     "unknown_alerted": 0.9998875,
+     "known_false_unknown": 0.8096388906790402,
+     "worst_protocol_known_false_unknown": 1.0
+    },
+    "0.1": {
+     "benign_false_alarm": 0.2750817666923711,
+     "unknown_recall": 0.9999375,
+     "unknown_alerted": 0.9999375,
+     "known_false_unknown": 0.8314805267341195,
+     "worst_protocol_known_false_unknown": 1.0
+    },
+    "0.2": {
+     "benign_false_alarm": 0.3316137953040657,
+     "unknown_recall": 0.9999625,
+     "unknown_alerted": 0.9999625,
+     "known_false_unknown": 0.8496702541298791,
+     "worst_protocol_known_false_unknown": 1.0
+    }
+   }
+  }
+ },
+ "mlp_known_attack_acc_closed": 0.9782297085405492,
+ "exchangeable_reference": {
+  "0.005": 0.004618590363257503,
+  "0.01": 0.009333848896908766,
+  "0.02": 0.019430302249146096,
+  "0.05": 0.050170780434362315,
+  "0.1": 0.09967562458378983,
+  "0.2": 0.19854568108096496
+ },
+ "seconds_total": 159.57932710647583
+}

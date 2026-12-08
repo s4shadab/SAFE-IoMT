@@ -1,0 +1,44 @@
+{
+ "train_pool_rows": 392373,
+ "train_pool_exact_duplicates": 136621,
+ "train_pool_feature_vectors_with_conflicting_labels": 19,
+ "test_rows": 130870,
+ "test_exact_duplicates_within_test": 37808,
+ "test_rows_identical_to_train_pool_row_same_label": 54408,
+ "test_rows_identical_to_train_pool_row_any_label": 54417,
+ "test_rows_after_dedup": 74701,
+ "train_pool_rows_after_dedup": 255752,
+ "test_family_after_dedup": {
+  "Benign": 52307,
+  "SlowDoS": 20860,
+  "MQTT": 1251,
+  "Spoofing": 182,
+  "Recon": 101
+ },
+ "train_family_after_dedup": {
+  "Benign": 181303,
+  "SlowDoS": 69577,
+  "MQTT": 3707,
+  "Recon": 592,
+  "Spoofing": 573
+ },
+ "test_duplicates_by_family": {
+  "Benign": 8819,
+  "SlowDoS": 11029,
+  "Recon": 15304,
+  "Spoofing": 2656,
+  "MQTT": 0
+ },
+ "test_rows_by_family_before": {
+  "Benign": 75000,
+  "SlowDoS": 36024,
+  "Recon": 15733,
+  "Spoofing": 2861,
+  "MQTT": 1252
+ },
+ "near_dup_within_train_pool_after_exact_dedup": 234890,
+ "near_dup_within_test_after_exact_dedup": 65500,
+ "near_dup_test_rows_matching_train_pool": 69930,
+ "n_clusters": 377,
+ "n_test_captures": 8
+}

@@ -1,0 +1,25 @@
+rule,alpha,overall,worst,a_benign_unknown,b_benign_known_attack,c_katt_unknown,d_unknown_recall,d_unknown_recall_mech
+Class-conditional conformal,0.01,0.013,0.071,0.018,0.094,0.011,0.157,0.223
+"Class × protocol, pooled fallback",0.01,0.013,0.031,0.021,0.092,0.01,0.149,0.215
+Per-protocol quantile threshold,0.01,0.014,0.032,0.031,0.089,0.008,0.136,0.202
+Class-conditional + per-protocol correction,0.01,0.011,0.023,0.015,0.095,0.009,0.143,0.204
+Drift-aware (weighted) class-conditional,0.01,0.013,0.07,0.009,0.096,0.014,0.073,0.095
+"Weighted class × protocol, pooled fallback",0.01,0.012,0.024,0.008,0.096,0.013,0.033,0.041
+Class × protocol conformal (SAFE-IoMT),0.01,0.012,0.026,0.021,0.092,0.01,0.149,0.215
+Shift-aware SAFE-IoMT (weighted),0.01,0.012,0.015,0.008,0.096,0.013,0.033,0.041
+Class-conditional conformal,0.05,0.058,0.277,0.088,0.086,0.047,0.336,0.455
+"Class × protocol, pooled fallback",0.05,0.054,0.114,0.079,0.08,0.045,0.34,0.468
+Per-protocol quantile threshold,0.05,0.05,0.11,0.097,0.067,0.033,0.264,0.386
+Class-conditional + per-protocol correction,0.05,0.051,0.097,0.079,0.087,0.042,0.309,0.417
+Drift-aware (weighted) class-conditional,0.05,0.064,0.265,0.065,0.092,0.064,0.358,0.483
+"Weighted class × protocol, pooled fallback",0.05,0.058,0.081,0.047,0.093,0.063,0.297,0.406
+Class × protocol conformal (SAFE-IoMT),0.05,0.054,0.107,0.079,0.08,0.045,0.34,0.468
+Shift-aware SAFE-IoMT (weighted),0.05,0.058,0.07,0.047,0.093,0.063,0.297,0.406
+Class-conditional conformal,0.1,0.106,0.446,0.145,0.077,0.093,0.479,0.645
+"Class × protocol, pooled fallback",0.1,0.101,0.193,0.133,0.07,0.089,0.431,0.575
+Per-protocol quantile threshold,0.1,0.089,0.185,0.155,0.051,0.065,0.368,0.533
+Class-conditional + per-protocol correction,0.1,0.095,0.168,0.134,0.08,0.082,0.438,0.589
+Drift-aware (weighted) class-conditional,0.1,0.12,0.446,0.127,0.085,0.119,0.513,0.684
+"Weighted class × protocol, pooled fallback",0.1,0.109,0.141,0.093,0.089,0.114,0.395,0.523
+Class × protocol conformal (SAFE-IoMT),0.1,0.1,0.186,0.133,0.07,0.089,0.431,0.575
+Shift-aware SAFE-IoMT (weighted),0.1,0.108,0.128,0.093,0.089,0.114,0.394,0.523

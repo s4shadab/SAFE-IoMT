@@ -1,0 +1,17 @@
+split,featset,model,task,acc,f1,n
+dedup,all,RF,19class,0.9854,0.8642,892050.0
+dedup,all,RF,2class,0.9976,0.9851,892050.0
+dedup,all,RF,6class,0.9964,0.9403,892050.0
+dedup,all,XGB,19class,0.9099,0.8442,892050.0
+dedup,all,XGB,2class,0.9983,0.9894,892050.0
+dedup,all,XGB,6class,0.9975,0.9477,892050.0
+dedup,clean,RF,6class,0.7171,0.7913,889255.0
+dedup,clean,XGB,6class,0.7172,0.7846,889255.0
+full,all,RF,19class,0.9917,0.8706,1614182.0
+full,all,RF,2class,0.9987,0.9854,1614182.0
+full,all,RF,6class,0.998,0.941,1614182.0
+full,all,XGB,19class,0.9466,0.8749,1614182.0
+full,all,XGB,2class,0.9991,0.9896,1614182.0
+full,all,XGB,6class,0.9986,0.9482,1614182.0
+full,clean,RF,6class,0.6991,0.7822,1614182.0
+full,clean,XGB,6class,0.7383,0.7886,1614182.0

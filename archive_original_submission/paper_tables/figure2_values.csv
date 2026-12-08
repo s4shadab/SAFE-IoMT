@@ -1,0 +1,11 @@
+detector,worst_class,worst_class_x_protocol
+Autoencoder,0.306,0.09
+Class distance (default),0.318,0.114
+Entropy + distance,0.27,0.134
+RF-MSP,0.229,0.11
+Isolation Forest,0.59,0.091
+Deep SVDD,0.423,0.09
+Energy,0.132,0.074
+XGB-MSP,0.166,0.086
+Entropy,0.147,0.115
+MSP,0.166,0.112

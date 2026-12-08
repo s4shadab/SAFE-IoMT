@@ -1,0 +1,11 @@
+,,accuracy_mean,accuracy_mean,accuracy_mean,macro_f1_mean,macro_f1_mean,macro_f1_mean
+task,,19class,2class,6class,19class,2class,6class
+model,featset,,,,,,
+LR,all,0.6879,0.9965,0.6636,0.6213,0.9622,0.7308
+LR,clean,,,0.6613,,,0.7292
+MLP,all,0.6949,0.998,0.7076,0.6242,0.9789,0.7434
+MLP,clean,,,0.6953,,,0.7436
+RF,all,0.9915,0.9987,0.998,0.8662,0.9855,0.9419
+RF,clean,,,0.6991,,,0.7785
+XGB,all,0.9653,0.999,0.9983,0.879,0.9885,0.9457
+XGB,clean,,,0.7331,,,0.7901

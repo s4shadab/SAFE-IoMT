@@ -1,0 +1,27 @@
+{
+ "variant": "base",
+ "fold": "DoS",
+ "seed": 4,
+ "unknown": [
+  "DoS"
+ ],
+ "known": [
+  "Benign",
+  "DDoS",
+  "Recon",
+  "Spoofing",
+  "MQTT"
+ ],
+ "beta": 0.25,
+ "n_features": 44,
+ "mlp_val_macro_f1": 0.8871249803033556,
+ "mlp_epochs": 18,
+ "lw_shrinkage": 0.0002563144371379167,
+ "split": {},
+ "n_train": 288153,
+ "n_val": 61750,
+ "n_cal": 61752,
+ "n_test": 192582,
+ "backend": "torch",
+ "seconds": 117.33412742614746
+}

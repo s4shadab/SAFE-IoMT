@@ -1,0 +1,13 @@
+{
+ "backend": "torch",
+ "featset": "clean",
+ "task": "6class",
+ "model": "RF",
+ "seed": 2,
+ "n_test": 1614182,
+ "accuracy": 0.6987285200801396,
+ "macro_precision": 0.7598819664352848,
+ "macro_recall": 0.8211514634091563,
+ "macro_f1": 0.7769604937089972,
+ "seconds": 20.05073642730713
+}

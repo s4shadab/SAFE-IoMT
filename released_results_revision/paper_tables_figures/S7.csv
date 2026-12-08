@@ -1,0 +1,11 @@
+Detector,Test strata,Strata below 50 calibration records,Records at protocol level,Known records at protocol level,Records at pooled level,Known records at pooled level,Records at pooled level (pooled-fallback rule)
+Autoencoder,16.9,3.9,58.5,56.4,1224.8,0.0,1283.3
+Class distance,16.9,3.9,58.5,56.4,1224.8,0.0,1283.3
+Deep SVDD,16.9,3.9,58.5,56.4,1224.8,0.0,1283.3
+Energy,16.9,3.9,58.5,56.4,1224.8,0.0,1283.3
+Entropy,16.9,3.9,58.5,56.4,1224.8,0.0,1283.3
+Entropy + distance,16.9,3.9,58.5,56.4,1224.8,0.0,1283.3
+Isolation Forest,16.9,3.9,58.5,56.4,1224.8,0.0,1283.3
+MSP,16.9,3.9,58.5,56.4,1224.8,0.0,1283.3
+RF-MSP,16.4,3.4,52.1,38.9,1224.8,0.0,1277.0
+XGB-MSP,18.0,4.9,43.8,34.1,1224.8,0.0,1268.7

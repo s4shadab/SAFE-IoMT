@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+title: "SAFE-IoMT: Protocol-Stratified Conformal Calibration for Zero-Day Intrusion Detection in Medical IoT Networks"
+type: software
+authors:
+  - family-names: Alam
+    given-names: Shadab
+    email: snafis@jazanu.edu.sa
+    affiliation: "Department of Computer Sciences, College of Engineering and Computer Sciences, Jazan University, Jazan, Saudi Arabia"
+license: MIT
+keywords:
+  - Internet of Medical Things
+  - intrusion detection
+  - zero-day attacks
+  - conformal prediction
+  - CICIoMT2024

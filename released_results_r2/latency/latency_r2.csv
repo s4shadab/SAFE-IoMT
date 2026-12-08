@@ -1,0 +1,9 @@
+detector,params_or_nodes,model_bytes,latency_ms_mean,latency_ms_ci_low,latency_ms_ci_high,latency_ms_median,latency_ms_p95,throughput_mean,throughput_ci_low,throughput_ci_high
+"SAFE-IoMT default (MLP + class distance), released code",18886,77799,0.2951,0.2829,0.3072,0.2758,0.4727,25334,24601,26068
+"SAFE-IoMT default (MLP + class distance), matrix form",18886,77799,0.2173,0.1995,0.2351,0.1791,0.3875,438799,415575,462023
+"SAFE-IoMT full decision path (preprocessing + MLP + distance + stratum + conformal p-value)",18886,77799,0.3177,0.2973,0.3381,0.2664,0.5766,139233,126254,152213
+"Autoencoder",3964,18464,0.1606,0.1512,0.1700,0.1299,0.2820,4209405,3968840,4449969
+"Deep SVDD",4864,20248,0.0879,0.0812,0.0945,0.0729,0.1579,5433527,5179005,5688049
+"XGBoost",None,9833352,2.9224,2.8280,3.0167,2.3642,5.1985,21216,19982,22450
+"Isolation Forest",22834,2149300,14.1324,12.2988,15.9660,11.7309,26.5990,102510,102006,103013
+"Random Forest",4168958,466960363,5.6318,5.6218,5.6418,5.5915,5.9691,48483,48144,48821

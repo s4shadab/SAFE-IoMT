@@ -1,0 +1,41 @@
+Detector,Rule,Strata (≥100 known),Share of strata > α,Share significant (BH),Share of captures > α,Max capture FU,Median capture FU
+Autoencoder,Class × protocol (SAFE-IoMT),12.1,0.314,0.205,0.399,0.229,0.037
+Autoencoder,"Class × protocol, pooled fallback",12.1,0.314,0.205,0.404,0.27,0.037
+Autoencoder,Class-conditional,4.833,0.287,0.228,0.432,0.443,0.042
+Autoencoder,Shift-aware SAFE-IoMT (weighted),12.1,0.568,0.378,0.532,0.298,0.054
+Class distance,Class × protocol (SAFE-IoMT),12.1,0.487,0.378,0.439,0.249,0.044
+Class distance,"Class × protocol, pooled fallback",12.1,0.487,0.378,0.448,0.261,0.045
+Class distance,Class-conditional,4.833,0.402,0.395,0.5,0.367,0.052
+Class distance,Shift-aware SAFE-IoMT (weighted),12.1,0.473,0.381,0.532,0.313,0.055
+Deep SVDD,Class × protocol (SAFE-IoMT),12.1,0.524,0.386,0.543,0.18,0.056
+Deep SVDD,"Class × protocol, pooled fallback",12.1,0.524,0.386,0.543,0.204,0.057
+Deep SVDD,Class-conditional,4.833,0.498,0.417,0.568,0.246,0.062
+Deep SVDD,Shift-aware SAFE-IoMT (weighted),12.1,0.598,0.467,0.665,0.214,0.059
+Energy,Class × protocol (SAFE-IoMT),12.1,0.487,0.349,0.532,0.381,0.055
+Energy,"Class × protocol, pooled fallback",12.1,0.487,0.349,0.532,0.388,0.055
+Energy,Class-conditional,4.833,0.465,0.418,0.487,0.421,0.047
+Energy,Shift-aware SAFE-IoMT (weighted),12.1,0.6,0.414,0.563,0.372,0.057
+Entropy,Class × protocol (SAFE-IoMT),12.1,0.559,0.458,0.628,0.44,0.063
+Entropy,"Class × protocol, pooled fallback",12.1,0.559,0.458,0.628,0.44,0.063
+Entropy,Class-conditional,4.833,0.558,0.538,0.593,0.481,0.063
+Entropy,Shift-aware SAFE-IoMT (weighted),12.1,0.524,0.333,0.597,0.427,0.061
+Entropy + distance,Class × protocol (SAFE-IoMT),12.1,0.563,0.464,0.461,0.372,0.048
+Entropy + distance,"Class × protocol, pooled fallback",12.1,0.563,0.464,0.47,0.378,0.049
+Entropy + distance,Class-conditional,4.833,0.472,0.457,0.517,0.433,0.054
+Entropy + distance,Shift-aware SAFE-IoMT (weighted),12.1,0.478,0.391,0.517,0.412,0.052
+Isolation Forest,Class × protocol (SAFE-IoMT),12.1,0.376,0.263,0.422,0.214,0.032
+Isolation Forest,"Class × protocol, pooled fallback",12.1,0.379,0.266,0.434,0.245,0.034
+Isolation Forest,Class-conditional,4.833,0.302,0.288,0.348,0.565,0.024
+Isolation Forest,Shift-aware SAFE-IoMT (weighted),12.1,0.587,0.454,0.612,0.394,0.06
+MSP,Class × protocol (SAFE-IoMT),12.1,0.559,0.467,0.616,0.435,0.062
+MSP,"Class × protocol, pooled fallback",12.1,0.559,0.467,0.616,0.435,0.062
+MSP,Class-conditional,4.833,0.558,0.525,0.606,0.455,0.064
+MSP,Shift-aware SAFE-IoMT (weighted),12.1,0.496,0.313,0.565,0.426,0.056
+RF-MSP,Class × protocol (SAFE-IoMT),11.167,0.697,0.61,0.551,0.635,0.08
+RF-MSP,"Class × protocol, pooled fallback",11.167,0.697,0.61,0.551,0.637,0.08
+RF-MSP,Class-conditional,4.833,0.825,0.778,0.606,0.647,0.086
+RF-MSP,Shift-aware SAFE-IoMT (weighted),11.167,0.527,0.421,0.605,0.664,0.074
+XGB-MSP,Class × protocol (SAFE-IoMT),11.167,0.617,0.551,0.547,0.651,0.058
+XGB-MSP,"Class × protocol, pooled fallback",11.167,0.617,0.551,0.547,0.653,0.058
+XGB-MSP,Class-conditional,4.833,0.615,0.565,0.551,0.681,0.063
+XGB-MSP,Shift-aware SAFE-IoMT (weighted),11.167,0.439,0.302,0.571,0.664,0.074

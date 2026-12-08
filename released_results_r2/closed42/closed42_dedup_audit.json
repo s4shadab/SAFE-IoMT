@@ -1,0 +1,24 @@
+{
+ "clean42": {
+  "n_test": 1614182,
+  "exact_duplicates_within_test": 1246701,
+  "identical_to_training_sample": 1116055,
+  "n_test_dedup": 345684,
+  "family_dedup": {
+   "DDoS": 144015,
+   "DoS": 92219,
+   "MQTT": 63697,
+   "Benign": 37173,
+   "Recon": 6836,
+   "Spoofing": 1744
+  },
+  "duplicates_by_family": {
+   "Benign": 218,
+   "DDoS": 904914,
+   "DoS": 322414,
+   "Recon": 19138,
+   "Spoofing": 0,
+   "MQTT": 17
+  }
+ }
+}

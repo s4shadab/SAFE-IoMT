@@ -1,0 +1,172 @@
+{
+ "cpu_model": "11th Gen Intel(R) Core(TM) i7-11700 @ 2.50GHz",
+ "logical_cpus": 16,
+ "os": "Windows-10-10.0.26300-SP0",
+ "python": "3.11.16",
+ "torch": "2.14.0+cpu",
+ "sklearn": "1.9.1",
+ "xgboost": "3.2.0",
+ "numpy": "2.4.6",
+ "threads": 1,
+ "warmup_calls": 200,
+ "single_calls_per_repetition": 500,
+ "repetitions": 20,
+ "batch_size": 4096,
+ "batch_warmup": 3,
+ "timer": "time.perf_counter",
+ "distance_form_max_abs_difference": 0.0040283203125,
+ "models": {
+  "SAFE-IoMT default (MLP + class distance), released code": {
+   "params_or_nodes": 18886,
+   "model_bytes": 77799,
+   "latency_ms_single": {
+    "mean": 0.2950760699903185,
+    "sd": 0.025953566857059695,
+    "ci95_low": 0.28292956640044026,
+    "ci95_high": 0.3072225735801967,
+    "median_call": 0.27580000096349977,
+    "p95_call": 0.4727000014099758
+   },
+   "throughput_records_per_s": {
+    "mean": 25334.224843782864,
+    "sd": 1567.1564675338318,
+    "ci95_low": 24600.781469173155,
+    "ci95_high": 26067.668218392573
+   },
+   "batch_ms_per_record": 0.03947229513301666
+  },
+  "SAFE-IoMT default (MLP + class distance), matrix form": {
+   "params_or_nodes": 18886,
+   "model_bytes": 77799,
+   "latency_ms_single": {
+    "mean": 0.21732105998780754,
+    "sd": 0.03797638251965474,
+    "ci95_low": 0.19954777012957362,
+    "ci95_high": 0.23509434984604147,
+    "median_call": 0.17909999951370992,
+    "p95_call": 0.38750000021536835
+   },
+   "throughput_records_per_s": {
+    "mean": 438798.6700997326,
+    "sd": 49622.8307440306,
+    "ci95_low": 415574.7373319584,
+    "ci95_high": 462022.6028675068
+   },
+   "batch_ms_per_record": 0.0022789494776105737
+  },
+  "SAFE-IoMT full decision path (preprocessing + MLP + distance + stratum + conformal p-value)": {
+   "params_or_nodes": 18886,
+   "model_bytes": 77799,
+   "latency_ms_single": {
+    "mean": 0.3177182799739967,
+    "sd": 0.043655429866386555,
+    "ci95_low": 0.29728714468880935,
+    "ci95_high": 0.33814941525918407,
+    "median_call": 0.2663999985088594,
+    "p95_call": 0.5766100030086817
+   },
+   "throughput_records_per_s": {
+    "mean": 139233.27185853195,
+    "sd": 27733.02342465024,
+    "ci95_low": 126253.96653063782,
+    "ci95_high": 152212.5771864261
+   },
+   "batch_ms_per_record": 0.007182191344437058
+  },
+  "Autoencoder": {
+   "params_or_nodes": 3964,
+   "model_bytes": 18464,
+   "latency_ms_single": {
+    "mean": 0.16059615997073706,
+    "sd": 0.020112378351433105,
+    "ci95_low": 0.15118338533393524,
+    "ci95_high": 0.17000893460753888,
+    "median_call": 0.12989999959245324,
+    "p95_call": 0.28200000087963417
+   },
+   "throughput_records_per_s": {
+    "mean": 4209404.948876252,
+    "sd": 514016.7041920058,
+    "ci95_low": 3968840.4909305708,
+    "ci95_high": 4449969.4068219345
+   },
+   "batch_ms_per_record": 0.00023756326895253002
+  },
+  "Deep SVDD": {
+   "params_or_nodes": 4864,
+   "model_bytes": 20248,
+   "latency_ms_single": {
+    "mean": 0.0878608399994846,
+    "sd": 0.01412690799002579,
+    "ci95_low": 0.08124931952679657,
+    "ci95_high": 0.09447236047217264,
+    "median_call": 0.072900002123788,
+    "p95_call": 0.15789999815751798
+   },
+   "throughput_records_per_s": {
+    "mean": 5433527.17673132,
+    "sd": 543840.5825364689,
+    "ci95_low": 5179004.87447968,
+    "ci95_high": 5688049.47898296
+   },
+   "batch_ms_per_record": 0.0001840425137252329
+  },
+  "XGBoost": {
+   "params_or_nodes": null,
+   "model_bytes": 9833352,
+   "latency_ms_single": {
+    "mean": 2.922365270005321,
+    "sd": 0.2015581136661058,
+    "ci95_low": 2.828034253205274,
+    "ci95_high": 3.016696286805368,
+    "median_call": 2.364199997828109,
+    "p95_call": 5.198489998474542
+   },
+   "throughput_records_per_s": {
+    "mean": 21215.673928580287,
+    "sd": 2636.4860951662004,
+    "ci95_low": 19981.774634661488,
+    "ci95_high": 22449.573222499086
+   },
+   "batch_ms_per_record": 0.04713496273398458
+  },
+  "Isolation Forest": {
+   "params_or_nodes": 22834,
+   "model_bytes": 2149300,
+   "latency_ms_single": {
+    "mean": 14.132399529981559,
+    "sd": 3.9179289374093833,
+    "ci95_low": 12.298773417423313,
+    "ci95_high": 15.966025642539805,
+    "median_call": 11.730899999747635,
+    "p95_call": 26.599009998608377
+   },
+   "throughput_records_per_s": {
+    "mean": 102509.5966401269,
+    "sd": 1075.2582758412416,
+    "ci95_low": 102006.36605993405,
+    "ci95_high": 103012.82722031974
+   },
+   "batch_ms_per_record": 0.009755184224464647
+  },
+  "Random Forest": {
+   "params_or_nodes": 4168958,
+   "model_bytes": 466960363,
+   "latency_ms_single": {
+    "mean": 5.631770900003903,
+    "sd": 0.021361089963476063,
+    "ci95_low": 5.621773717059683,
+    "ci95_high": 5.641768082948123,
+    "median_call": 5.591500001173699,
+    "p95_call": 5.969145002381992
+   },
+   "throughput_records_per_s": {
+    "mean": 48482.60345692119,
+    "sd": 723.508097595019,
+    "ci95_low": 48143.995135639394,
+    "ci95_high": 48821.21177820299
+   },
+   "batch_ms_per_record": 0.020625955058055857
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "backend": "torch",
+ "SAFE-IoMT": {
+  "params_or_nodes": 18886,
+  "model_bytes": 77799,
+  "latency_ms_single": 0.4134048000000803,
+  "throughput_per_s_batch4096": 21250.681464113844
+ },
+ "RF": {
+  "params_or_nodes": 4168958,
+  "model_bytes": 466960366,
+  "latency_ms_single": 17.481244799999786,
+  "throughput_per_s_batch4096": 107385.59082519173
+ },
+ "XGBoost": {
+  "params_or_nodes": null,
+  "model_bytes": 9833357,
+  "latency_ms_single": 1.07459179999978,
+  "throughput_per_s_batch4096": 294855.2934308936
+ },
+ "Autoencoder": {
+  "params_or_nodes": 3964,
+  "model_bytes": 18464,
+  "latency_ms_single": 0.15703179999991335,
+  "throughput_per_s_batch4096": 5223557.017905346
+ },
+ "DeepSVDD": {
+  "params_or_nodes": 4864,
+  "model_bytes": 20248,
+  "latency_ms_single": 0.09815040000012232,
+  "throughput_per_s_batch4096": 12414378.370744264
+ },
+ "IsoForest": {
+  "params_or_nodes": 22834,
+  "model_bytes": 2149299,
+  "latency_ms_single": 11.975081000000046,
+  "throughput_per_s_batch4096": 101776.01127484106
+ },
+ "process_peak_rss_MB": 2077.87109375,
+ "cpu": 16,
+ "threads_for_latency": 1
+}

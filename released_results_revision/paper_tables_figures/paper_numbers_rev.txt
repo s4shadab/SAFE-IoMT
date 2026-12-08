@@ -1,0 +1,292 @@
+DEDUP {"train_pool_rows": 546427, "train_pool_exact_duplicates": 55142, "train_pool_feature_vectors_with_conflicting_labels": 203, "test_rows": 266204, "test_exact_duplicates_within_test": 73011, "test_rows_identical_to_train_pool_row_same_label": 19558, "test_rows_identical_to_train_pool_row_any_label": 21022, "test_rows_after_dedup": 192582, "train_pool_rows_after_dedup": 491285, "test_family_after_dedup": {"DoS": 53733, "MQTT": 41799, "DDoS": 37690, "Benign": 37607, "Recon": 20009, "Spoofing": 1744}, "train_family_after_dedup": {"Benign": 192732, "MQTT": 92903, "DoS": 79630, "DDoS": 72590, "Recon": 37474, "Spoofing": 15956}, "test_duplicates_by_family": {"Benign": 0, "DDoS": 42040, "DoS": 26165, "Recon": 4806, "Spoofing": 0, "MQTT": 0}, "test_rows_by_family_before": {"DDoS": 80000, "DoS": 80000, "MQTT": 41799, "Benign": 37607, "Recon": 25054, "Spoofing": 1744}, "near_dup_within_train_pool_after_exact_dedup": 134088, "near_dup_within_test_after_exact_dedup": 66439, "near_dup_test_rows_matching_train_pool": 72872, "n_clusters": 970, "n_test_captures": 21}
+CLOSED DEDUP {"all": {"n_test": 1614182, "exact_duplicates_within_test": 721914, "identical_to_training_sample": 12228, "n_test_dedup": 892050, "family_dedup": {"DDoS": 479370, "DoS": 286120, "MQTT": 63715, "Benign": 37607, "Recon": 23494, "Spoofing": 1744}, "duplicates_by_family": {"Benign": 0, "DDoS": 587365, "DoS": 130547, "Recon": 4002, "Spoofing": 0, "MQTT": 0}}, "clean": {"n_test": 1614182, "exact_duplicates_within_test": 724201, "identical_to_training_sample": 197328, "n_test_dedup": 889255, "family_dedup": {"DDoS": 478544, "DoS": 285684, "MQTT": 63715, "Benign": 37607, "Recon": 21961, "Spoofing": 1744}, "duplicates_by_family": {"Benign": 0, "DDoS": 587884, "DoS": 130846, "Recon": 5471, "Spoofing": 0, "MQTT": 0}}}
+
+TABLE 4
+          detector  auroc  auprc  tpr5  unknown_recall  benign_false_alarm  openset_macro_f1  benign_to_unknown  benign_to_known_attack  known_attack_to_unknown
+       Autoencoder  0.937  0.669 0.601           0.576               0.133             0.707              0.039                   0.095                    0.039
+    Class distance  0.918  0.588 0.221           0.524               0.225             0.680              0.156                   0.069                    0.039
+            RF-MSP  0.908  0.637 0.551           0.742               0.087             0.780              0.073                   0.014                    0.064
+Entropy + distance  0.907  0.579 0.249           0.491               0.212             0.672              0.147                   0.065                    0.040
+         Deep SVDD  0.890  0.645 0.566           0.570               0.164             0.704              0.074                   0.091                    0.038
+  Isolation Forest  0.877  0.456 0.073           0.373               0.196             0.637              0.092                   0.103                    0.029
+           XGB-MSP  0.744  0.332 0.210           0.393               0.091             0.708              0.058                   0.033                    0.049
+            Energy  0.660  0.435 0.280           0.375               0.147             0.643              0.047                   0.100                    0.054
+           Entropy  0.629  0.348 0.171           0.347               0.151             0.648              0.062                   0.089                    0.051
+               MSP  0.600  0.290 0.133           0.284               0.150             0.637              0.064                   0.086                    0.050
+AUROC fold MQTT {'Autoencoder': 0.962, 'Class distance': 0.945, 'Entropy + distance': 0.945, 'RF-MSP': 0.964, 'Isolation Forest': 0.89, 'Deep SVDD': 0.965, 'Energy': 0.754, 'XGB-MSP': 0.718, 'Entropy': 0.513, 'MSP': 0.464}
+AUROC fold Recon {'Autoencoder': 0.969, 'Class distance': 0.96, 'Entropy + distance': 0.96, 'RF-MSP': 0.952, 'Isolation Forest': 0.88, 'Deep SVDD': 0.921, 'Energy': 0.624, 'XGB-MSP': 0.72, 'Entropy': 0.547, 'MSP': 0.504}
+AUROC fold Spoofing {'Autoencoder': 0.851, 'Class distance': 0.838, 'Entropy + distance': 0.838, 'RF-MSP': 0.766, 'Isolation Forest': 0.837, 'Deep SVDD': 0.71, 'Energy': 0.59, 'XGB-MSP': 0.675, 'Entropy': 0.71, 'MSP': 0.682}
+AUROC fold TCPIP-Flood {'Autoencoder': 0.967, 'Class distance': 0.929, 'Entropy + distance': 0.884, 'RF-MSP': 0.947, 'Isolation Forest': 0.903, 'Deep SVDD': 0.962, 'Energy': 0.67, 'XGB-MSP': 0.865, 'Entropy': 0.745, 'MSP': 0.751}
+DDoS/DoS folds detector mean AUROC range 0.236 0.602
+feature-space range mech 0.877 0.937
+TCPIP fold AUROC {'Autoencoder': 0.967, 'Class distance': 0.929, 'Entropy + distance': 0.884, 'RF-MSP': 0.947, 'Isolation Forest': 0.903, 'Deep SVDD': 0.962, 'Energy': 0.67, 'XGB-MSP': 0.865, 'Entropy': 0.745, 'MSP': 0.751}
+
+TABLE 5 (all rules)
+                                       rule  alpha  overall  worst  a_benign_unknown  b_benign_known_attack  c_katt_unknown  d_unknown_recall  d_unknown_recall_mech
+                Class-conditional conformal   0.01    0.013  0.071             0.018                  0.094           0.011             0.157                  0.223
+          Class × protocol, pooled fallback   0.01    0.013  0.031             0.021                  0.092           0.010             0.149                  0.215
+            Per-protocol quantile threshold   0.01    0.014  0.032             0.031                  0.089           0.008             0.136                  0.202
+Class-conditional + per-protocol correction   0.01    0.011  0.023             0.015                  0.095           0.009             0.143                  0.204
+   Drift-aware (weighted) class-conditional   0.01    0.013  0.070             0.009                  0.096           0.014             0.073                  0.095
+ Weighted class × protocol, pooled fallback   0.01    0.012  0.024             0.008                  0.096           0.013             0.033                  0.041
+     Class × protocol conformal (SAFE-IoMT)   0.01    0.012  0.026             0.021                  0.092           0.010             0.149                  0.215
+           Shift-aware SAFE-IoMT (weighted)   0.01    0.012  0.015             0.008                  0.096           0.013             0.033                  0.041
+                Class-conditional conformal   0.05    0.058  0.277             0.088                  0.086           0.047             0.336                  0.455
+          Class × protocol, pooled fallback   0.05    0.054  0.114             0.079                  0.080           0.045             0.340                  0.468
+            Per-protocol quantile threshold   0.05    0.050  0.110             0.097                  0.067           0.033             0.264                  0.386
+Class-conditional + per-protocol correction   0.05    0.051  0.097             0.079                  0.087           0.042             0.309                  0.417
+   Drift-aware (weighted) class-conditional   0.05    0.064  0.265             0.065                  0.092           0.064             0.358                  0.483
+ Weighted class × protocol, pooled fallback   0.05    0.058  0.081             0.047                  0.093           0.063             0.297                  0.406
+     Class × protocol conformal (SAFE-IoMT)   0.05    0.054  0.107             0.079                  0.080           0.045             0.340                  0.468
+           Shift-aware SAFE-IoMT (weighted)   0.05    0.058  0.070             0.047                  0.093           0.063             0.297                  0.406
+                Class-conditional conformal   0.10    0.106  0.446             0.145                  0.077           0.093             0.479                  0.645
+          Class × protocol, pooled fallback   0.10    0.101  0.193             0.133                  0.070           0.089             0.431                  0.575
+            Per-protocol quantile threshold   0.10    0.089  0.185             0.155                  0.051           0.065             0.368                  0.533
+Class-conditional + per-protocol correction   0.10    0.095  0.168             0.134                  0.080           0.082             0.438                  0.589
+   Drift-aware (weighted) class-conditional   0.10    0.120  0.446             0.127                  0.085           0.119             0.513                  0.684
+ Weighted class × protocol, pooled fallback   0.10    0.109  0.141             0.093                  0.089           0.114             0.395                  0.523
+     Class × protocol conformal (SAFE-IoMT)   0.10    0.100  0.186             0.133                  0.070           0.089             0.431                  0.575
+           Shift-aware SAFE-IoMT (weighted)   0.10    0.108  0.128             0.093                  0.089           0.114             0.394                  0.523
+
+RULES, class distance
+               rule  alpha  known_false_unknown  worst_protocol_known_false_unknown  benign_to_unknown  benign_to_known_attack  known_attack_to_unknown  unknown_recall  recall_mech
+              class   0.01                0.016                               0.058              0.032                   0.107                    0.010           0.173        0.254
+     class+protocol   0.01                0.017                               0.027              0.038                   0.102                    0.009           0.179        0.263
+  protocol-quantile   0.01                0.020                               0.035              0.064                   0.102                    0.006           0.156        0.232
+class+protocol-corr   0.01                0.015                               0.021              0.030                   0.107                    0.009           0.171        0.251
+            class-W   0.01                0.013                               0.056              0.014                   0.110                    0.013           0.069        0.093
+   class+protocol-W   0.01                0.012                               0.021              0.013                   0.110                    0.012           0.032        0.041
+   class+protocol-H   0.01                0.017                               0.024              0.038                   0.102                    0.009           0.179        0.263
+ class+protocol-H-W   0.01                0.012                               0.015              0.013                   0.110                    0.012           0.032        0.041
+              class   0.05                0.066                               0.296              0.148                   0.090                    0.039           0.376        0.525
+     class+protocol   0.05                0.066                               0.113              0.147                   0.078                    0.039           0.374        0.524
+  protocol-quantile   0.05                0.063                               0.091              0.167                   0.082                    0.029           0.394        0.570
+class+protocol-corr   0.05                0.064                               0.086              0.144                   0.091                    0.037           0.367        0.515
+            class-W   0.05                0.068                               0.237              0.087                   0.105                    0.061           0.384        0.524
+   class+protocol-W   0.05                0.063                               0.086              0.079                   0.106                    0.058           0.317        0.432
+   class+protocol-H   0.05                0.066                               0.104              0.147                   0.078                    0.039           0.374        0.524
+ class+protocol-H-W   0.05                0.063                               0.074              0.079                   0.107                    0.058           0.317        0.432
+              class   0.10                0.110                               0.547              0.199                   0.077                    0.080           0.482        0.647
+     class+protocol   0.10                0.104                               0.190              0.183                   0.069                    0.076           0.478        0.642
+  protocol-quantile   0.10                0.096                               0.162              0.207                   0.072                    0.060           0.530        0.755
+class+protocol-corr   0.10                0.104                               0.152              0.191                   0.079                    0.076           0.475        0.644
+            class-W   0.10                0.136                               0.570              0.190                   0.087                    0.119           0.548        0.733
+   class+protocol-W   0.10                0.119                               0.145              0.136                   0.101                    0.113           0.412        0.541
+   class+protocol-H   0.10                0.104                               0.182              0.183                   0.069                    0.076           0.478        0.642
+ class+protocol-H-W   0.10                0.119                               0.136              0.136                   0.101                    0.113           0.412        0.541
+
+FIG2 + Wilcoxon (30 fold-seed pairs)
+          detector  worst_class  worst_cp  ratio  runs_improved  n  wilcoxon_p
+       Autoencoder       0.3138    0.0798 3.9301             30 30      0.0000
+    Class distance       0.2957    0.1044 2.8315             28 30      0.0000
+Entropy + distance       0.2825    0.1330 2.1232             26 30      0.0000
+            RF-MSP       0.2214    0.1127 1.9645             30 30      0.0000
+  Isolation Forest       0.6222    0.1009 6.1673             30 30      0.0000
+         Deep SVDD       0.3774    0.1136 3.3214             30 30      0.0000
+            Energy       0.1456    0.0938 1.5519             23 30      0.0007
+           XGB-MSP       0.1640    0.0993 1.6523             27 30      0.0000
+           Entropy       0.1703    0.1204 1.4144             25 30      0.0000
+               MSP       0.1774    0.1144 1.5510             26 30      0.0000
+Mean-over-detectors worst-protocol, 30 pairs: class 0.277 cp 0.1072 Wilcoxon p 9.313225746154785e-10 improved 30
+Recall class+protocol-H minus class @ 0.01: mean diff -0.0079 CI [-0.0293,0.0108] Wilcoxon two-sided p=0.887
+  worst-protocol @ 0.01: class 0.071 cp 0.026 ratio 2.75 Wilcoxon p=9.31e-10 improved 30/30
+Recall class+protocol minus class @ 0.01: mean diff -0.0079 CI [-0.0293,0.0109] Wilcoxon two-sided p=0.887
+Recall class+protocol-H-W minus class @ 0.01: mean diff -0.1239 CI [-0.1725,-0.0804] Wilcoxon two-sided p=1.3e-08
+Recall class+protocol-W minus class @ 0.01: mean diff -0.1239 CI [-0.1725,-0.0804] Wilcoxon two-sided p=1.3e-08
+Recall protocol-quantile minus class @ 0.01: mean diff -0.0210 CI [-0.0384,-0.0040] Wilcoxon two-sided p=0.0145
+Recall class+protocol-corr minus class @ 0.01: mean diff -0.0137 CI [-0.0242,-0.0056] Wilcoxon two-sided p=1.86e-09
+Recall class-W minus class @ 0.01: mean diff -0.0847 CI [-0.1201,-0.0505] Wilcoxon two-sided p=0.00299
+Recall class+protocol-H minus class @ 0.05: mean diff 0.0038 CI [-0.0190,0.0271] Wilcoxon two-sided p=0.761
+  worst-protocol @ 0.05: class 0.277 cp 0.107 ratio 2.58 Wilcoxon p=9.31e-10 improved 30/30
+Recall class+protocol minus class @ 0.05: mean diff 0.0038 CI [-0.0190,0.0271] Wilcoxon two-sided p=0.761
+Recall class+protocol-H-W minus class @ 0.05: mean diff -0.0391 CI [-0.0716,-0.0079] Wilcoxon two-sided p=0.0262
+Recall class+protocol-W minus class @ 0.05: mean diff -0.0391 CI [-0.0716,-0.0079] Wilcoxon two-sided p=0.0277
+Recall protocol-quantile minus class @ 0.05: mean diff -0.0724 CI [-0.0859,-0.0590] Wilcoxon two-sided p=1.86e-09
+Recall class+protocol-corr minus class @ 0.05: mean diff -0.0269 CI [-0.0384,-0.0163] Wilcoxon two-sided p=1.86e-09
+Recall class-W minus class @ 0.05: mean diff 0.0220 CI [-0.0010,0.0450] Wilcoxon two-sided p=0.105
+Recall class+protocol-H minus class @ 0.1: mean diff -0.0481 CI [-0.0857,-0.0126] Wilcoxon two-sided p=0.229
+  worst-protocol @ 0.1: class 0.446 cp 0.186 ratio 2.39 Wilcoxon p=9.31e-10 improved 30/30
+Recall class+protocol minus class @ 0.1: mean diff -0.0481 CI [-0.0856,-0.0126] Wilcoxon two-sided p=0.229
+Recall class+protocol-H-W minus class @ 0.1: mean diff -0.0850 CI [-0.1350,-0.0379] Wilcoxon two-sided p=0.0523
+Recall class+protocol-W minus class @ 0.1: mean diff -0.0849 CI [-0.1349,-0.0378] Wilcoxon two-sided p=0.0523
+Recall protocol-quantile minus class @ 0.1: mean diff -0.1118 CI [-0.1280,-0.0959] Wilcoxon two-sided p=1.86e-09
+Recall class+protocol-corr minus class @ 0.1: mean diff -0.0411 CI [-0.0614,-0.0233] Wilcoxon two-sided p=1.86e-09
+Recall class-W minus class @ 0.1: mean diff 0.0334 CI [0.0115,0.0584] Wilcoxon two-sided p=0.00871
+
+FALLBACK (class x protocol):            n_strata_cal  n_strata_test  n_strata_test_fallback  test_records_fallback  test_known_fallback  test_records_fallback_frac
+method                                                                                                                                
+A               16.2667        16.8667                  3.9333              1283.3333              56.4000                      0.0067
+AE              16.2667        16.8667                  3.9333              1283.3333              56.4000                      0.0067
+DeepSVDD        16.2667        16.8667                  3.9333              1283.3333              56.4000                      0.0067
+Energy          16.2667        16.8667                  3.9333              1283.3333              56.4000                      0.0067
+IsoForest       16.2667        16.8667                  3.9333              1283.3333              56.4000                      0.0067
+MSP             16.2667        16.8667                  3.9333              1283.3333              56.4000                      0.0067
+RF-MSP          15.3333        16.4333                  3.4333              1276.9667              38.8667                      0.0066
+SAFE            16.2667        16.8667                  3.9333              1283.3333              56.4000                      0.0067
+U               16.2667        16.8667                  3.9333              1283.3333              56.4000                      0.0067
+XGB-MSP         16.0667        18.0000                  4.9333              1268.6667              34.1000                      0.0066
+FALLBACK overall mean frac test records 0.00665290629446158 max 0.03865885700636612 mean records 1281.23 of n_test 192582
+FALLBACK class distance: mean records 1283.3333333333333 known 56.4 frac 0.006663828049004233 range 6 7445
+FALLBACK-H (mean per run): {'test_records_protocol_level': 56.4, 'test_records_pooled': 1224.83, 'test_known_protocol_level': 52.42, 'test_known_pooled': 0.0} max {'test_records_protocol_level': 263, 'test_records_pooled': 7349, 'test_known_protocol_level': 262, 'test_known_pooled': 0}
+FALLBACK class rule: max frac 0.0
+Protocol counts test (dedup): {'TCP': 138093, 'UDP': 46513, 'ICMP': 7349, 'ARP': 562, 'Other': 65} n_test 192582
+Other in calibration by fold (seed0): {'DDoS': 68, 'DoS': 68, 'MQTT': 67, 'Recon': 66, 'Spoofing': 58, 'TCPIP-Flood': 68} cal sizes {'DDoS': 62809, 'DoS': 61752, 'MQTT': 59762, 'Recon': 68075, 'Spoofing': 71304, 'TCPIP-Flood': 50863}
+Other stratum, A cp@0.05: [('DDoS', {'n_known': 62, 'n_benign': 50, 'n_unknown': 3, 'known_false_unknown': 0.0, 'benign_to_unknown': 0.0, 'benign_to_known_attack': 0.16, 'known_attack_to_unknown': 0.0, 'unknown_recall': 0.0}), ('DoS', {'n_known': 65, 'n_benign': 50, 'n_unknown': 0, 'known_false_unknown': 0.0, 'benign_to_unknown': 0.0, 'benign_to_known_attack': 0.12, 'known_attack_to_unknown': 0.0}), ('MQTT', {'n_known': 64, 'n_benign': 50, 'n_unknown': 1, 'known_false_unknown': 0.0, 'benign_to_unknown': 0.0, 'benign_to_known_attack': 0.18, 'known_attack_to_unknown': 0.0, 'unknown_recall': 0.0}), ('Recon', {'n_known': 58, 'n_benign': 50, 'n_unknown': 7, 'known_false_unknown': 0.0, 'benign_to_unknown': 0.0, 'benign_to_known_attack': 0.12, 'known_attack_to_unknown': 0.0, 'unknown_recall': 0.14285714285714285}), ('Spoofing', {'n_known': 61, 'n_benign': 50, 'n_unknown': 4, 'known_false_unknown': 0.0, 'benign_to_unknown': 0.0, 'benign_to_known_attack': 0.0, 'known_attack_to_unknown': 0.0, 'unknown_recall': 0.0}), ('TCPIP-Flood', {'n_known': 62, 'n_benign': 50, 'n_unknown': 3, 'known_false_unknown': 0.0, 'benign_to_unknown': 0.0, 'benign_to_known_attack': 0.12, 'known_attack_to_unknown': 0.0, 'unknown_recall': 0.0})]
+
+VIOLATIONS (mean over detectors, folds, seeds; strata with >=100 known test records; BH-adjusted one-sided binomial)
+                    n_strata  frac_strata_above  frac_strata_sig  frac_strata_above_2x  frac_known_in_sig  n_caps  frac_caps_above  max_cap  median_cap
+rule                                                                                                                                                   
+class                  4.833              0.498            0.461                 0.143              0.449    16.0            0.521    0.474       0.056
+class+protocol        11.913              0.519            0.413                 0.186              0.376    16.0            0.517    0.391       0.054
+class+protocol-H      11.913              0.518            0.413                 0.186              0.376    16.0            0.514    0.379       0.053
+class+protocol-H-W    11.913              0.529            0.385                 0.013              0.624    16.0            0.576    0.418       0.060
+class+protocol-W      11.913              0.529            0.385                 0.013              0.624    16.0            0.580    0.426       0.061
+VIOLATIONS class distance
+                    n_strata  frac_strata_above  frac_strata_sig  frac_caps_above  max_cap  median_cap
+rule                                                                                                  
+class                  4.833              0.402            0.395            0.500    0.367       0.052
+class+protocol        12.100              0.487            0.378            0.448    0.261       0.045
+class+protocol-H      12.100              0.487            0.378            0.439    0.249       0.044
+class+protocol-H-W    12.100              0.473            0.381            0.532    0.313       0.055
+class+protocol-W      12.100              0.473            0.381            0.540    0.324       0.056
+PER-CAPTURE FU (A, cp@0.05)
+                          mean    max  runs
+ARP_Spoofing             0.039  0.093  25.0
+Benign                   0.147  0.193  30.0
+MQTT-DDoS-Connect_Flood  0.025  0.046  25.0
+MQTT-DDoS-Publish_Flood  0.038  0.070  25.0
+MQTT-DoS-Connect_Flood   0.020  0.042  25.0
+MQTT-DoS-Publish_Flood   0.006  0.021  25.0
+MQTT-Malformed_Data      0.256  0.396  25.0
+Recon-OS_Scan            0.156  0.173  25.0
+Recon-Ping_Sweep         0.095  0.247  25.0
+Recon-Port_Scan          0.009  0.028  25.0
+Recon-VulScan            0.106  0.185  25.0
+TCP_IP-DoS-ICMP          0.136  0.177  20.0
+TCP_IP-DoS-SYN           0.045  0.070  20.0
+TCP_IP-DoS-TCP           0.031  0.038  20.0
+TCP_IP-DoS-UDP           0.018  0.032  20.0
+TCP_IP-DDoS-ICMP1        0.053  0.076  20.0
+TCP_IP-DDoS-ICMP2        0.038  0.054  20.0
+TCP_IP-DDoS-SYN          0.084  0.118  20.0
+TCP_IP-DDoS-TCP          0.080  0.131  20.0
+TCP_IP-DDoS-UDP1         0.033  0.060  20.0
+TCP_IP-DDoS-UDP2         0.040  0.050  20.0
+
+DECOMPOSITION WITH CLUSTER-BOOTSTRAP 95% CI (capture-stratified, 200-record blocks)
+            method                rule  alpha     a_benign_unknown b_benign_known_attack       c_katt_unknown     d_unknown_recall              overall d_unknown_recall_mech                worst
+    Class distance               class   0.05 0.148 [0.108, 0.193]  0.090 [0.071, 0.109] 0.039 [0.036, 0.042] 0.376 [0.368, 0.383] 0.066 [0.056, 0.077]  0.525 [0.514, 0.536] 0.296 [0.272, 0.319]
+    Class distance      class+protocol   0.05 0.147 [0.108, 0.193]  0.078 [0.061, 0.097] 0.039 [0.036, 0.042] 0.374 [0.367, 0.382] 0.066 [0.056, 0.078]  0.524 [0.513, 0.535] 0.113 [0.102, 0.127]
+    Class distance   protocol-quantile   0.05 0.167 [0.126, 0.214]  0.082 [0.065, 0.101] 0.029 [0.026, 0.033] 0.394 [0.380, 0.406] 0.063 [0.052, 0.074]  0.570 [0.549, 0.587] 0.091 [0.084, 0.105]
+    Class distance class+protocol-corr   0.05 0.144 [0.105, 0.189]  0.091 [0.072, 0.111] 0.037 [0.034, 0.040] 0.367 [0.359, 0.374] 0.064 [0.054, 0.075]  0.515 [0.503, 0.526] 0.086 [0.081, 0.096]
+    Class distance             class-W   0.05 0.087 [0.058, 0.123]  0.105 [0.083, 0.128] 0.061 [0.056, 0.066] 0.384 [0.372, 0.395] 0.068 [0.059, 0.077]  0.524 [0.505, 0.540] 0.237 [0.216, 0.258]
+    Class distance    class+protocol-W   0.05 0.079 [0.050, 0.116]  0.106 [0.084, 0.130] 0.058 [0.053, 0.062] 0.317 [0.310, 0.324] 0.063 [0.055, 0.073]  0.432 [0.422, 0.443] 0.086 [0.079, 0.095]
+    Class distance    class+protocol-H   0.05 0.147 [0.108, 0.193]  0.078 [0.061, 0.097] 0.039 [0.036, 0.042] 0.374 [0.367, 0.381] 0.066 [0.056, 0.078]  0.524 [0.513, 0.535] 0.104 [0.094, 0.119]
+    Class distance  class+protocol-H-W   0.05 0.079 [0.050, 0.116]  0.107 [0.084, 0.130] 0.058 [0.053, 0.062] 0.317 [0.310, 0.324] 0.063 [0.055, 0.073]  0.432 [0.422, 0.443] 0.074 [0.066, 0.084]
+Entropy + distance               class   0.05 0.127 [0.101, 0.154]  0.091 [0.072, 0.110] 0.042 [0.039, 0.045] 0.356 [0.348, 0.363] 0.062 [0.056, 0.069]  0.492 [0.481, 0.503] 0.282 [0.264, 0.303]
+Entropy + distance      class+protocol   0.05 0.130 [0.103, 0.158]  0.074 [0.058, 0.092] 0.042 [0.039, 0.044] 0.354 [0.346, 0.361] 0.063 [0.056, 0.070]  0.491 [0.480, 0.502] 0.136 [0.121, 0.152]
+Entropy + distance   protocol-quantile   0.05 0.164 [0.133, 0.199]  0.058 [0.046, 0.072] 0.027 [0.025, 0.030] 0.363 [0.349, 0.375] 0.061 [0.053, 0.069]  0.537 [0.516, 0.555] 0.140 [0.122, 0.162]
+Entropy + distance class+protocol-corr   0.05 0.124 [0.098, 0.151]  0.092 [0.073, 0.111] 0.040 [0.037, 0.043] 0.347 [0.339, 0.354] 0.060 [0.053, 0.066]  0.482 [0.471, 0.493] 0.106 [0.097, 0.118]
+Entropy + distance             class-W   0.05 0.080 [0.063, 0.100]  0.105 [0.082, 0.127] 0.063 [0.059, 0.067] 0.376 [0.363, 0.387] 0.067 [0.062, 0.072]  0.510 [0.492, 0.527] 0.244 [0.228, 0.263]
+Entropy + distance    class+protocol-W   0.05 0.062 [0.045, 0.082]  0.106 [0.084, 0.129] 0.060 [0.056, 0.064] 0.321 [0.313, 0.328] 0.060 [0.055, 0.065]  0.437 [0.426, 0.447] 0.080 [0.075, 0.088]
+Entropy + distance    class+protocol-H   0.05 0.129 [0.103, 0.158]  0.074 [0.058, 0.093] 0.041 [0.039, 0.044] 0.354 [0.346, 0.361] 0.063 [0.056, 0.070]  0.491 [0.480, 0.502] 0.133 [0.117, 0.150]
+Entropy + distance  class+protocol-H-W   0.05 0.062 [0.045, 0.082]  0.106 [0.084, 0.129] 0.060 [0.056, 0.064] 0.321 [0.313, 0.328] 0.059 [0.054, 0.065]  0.437 [0.426, 0.447] 0.071 [0.066, 0.079]
+       Autoencoder               class   0.05 0.048 [0.042, 0.056]  0.105 [0.083, 0.128] 0.044 [0.042, 0.046] 0.404 [0.395, 0.412] 0.045 [0.043, 0.048]  0.575 [0.563, 0.587] 0.314 [0.286, 0.344]
+       Autoencoder      class+protocol   0.05 0.037 [0.032, 0.042]  0.101 [0.080, 0.123] 0.040 [0.038, 0.042] 0.403 [0.395, 0.411] 0.039 [0.038, 0.042]  0.576 [0.565, 0.588] 0.093 [0.085, 0.102]
+       Autoencoder   protocol-quantile   0.05 0.062 [0.050, 0.074]  0.088 [0.070, 0.106] 0.036 [0.033, 0.039] 0.436 [0.422, 0.451] 0.042 [0.038, 0.045]  0.630 [0.610, 0.653] 0.074 [0.068, 0.083]
+       Autoencoder class+protocol-corr   0.05 0.043 [0.036, 0.049]  0.107 [0.084, 0.130] 0.042 [0.040, 0.044] 0.397 [0.388, 0.405] 0.042 [0.040, 0.045]  0.565 [0.553, 0.577] 0.072 [0.066, 0.079]
+       Autoencoder             class-W   0.05 0.067 [0.058, 0.075]  0.106 [0.083, 0.129] 0.065 [0.062, 0.068] 0.418 [0.406, 0.432] 0.065 [0.062, 0.068]  0.587 [0.570, 0.608] 0.384 [0.354, 0.416]
+       Autoencoder    class+protocol-W   0.05 0.045 [0.039, 0.051]  0.106 [0.084, 0.129] 0.061 [0.058, 0.063] 0.329 [0.321, 0.336] 0.056 [0.054, 0.059]  0.461 [0.449, 0.472] 0.090 [0.084, 0.098]
+       Autoencoder    class+protocol-H   0.05 0.037 [0.032, 0.042]  0.101 [0.080, 0.123] 0.040 [0.037, 0.042] 0.403 [0.395, 0.411] 0.039 [0.037, 0.041]  0.576 [0.564, 0.588] 0.080 [0.073, 0.088]
+       Autoencoder  class+protocol-H-W   0.05 0.044 [0.039, 0.051]  0.106 [0.084, 0.129] 0.060 [0.057, 0.063] 0.328 [0.321, 0.336] 0.056 [0.054, 0.059]  0.460 [0.449, 0.472] 0.072 [0.067, 0.080]
+            RF-MSP               class   0.05 0.102 [0.074, 0.131]  0.023 [0.011, 0.035] 0.068 [0.062, 0.076] 0.540 [0.524, 0.559] 0.077 [0.068, 0.086]  0.732 [0.708, 0.760] 0.221 [0.195, 0.251]
+            RF-MSP      class+protocol   0.05 0.073 [0.052, 0.093]  0.016 [0.007, 0.025] 0.062 [0.055, 0.068] 0.543 [0.534, 0.552] 0.064 [0.057, 0.071]  0.742 [0.729, 0.756] 0.126 [0.106, 0.149]
+            RF-MSP   protocol-quantile   0.05 0.071 [0.052, 0.091]  0.014 [0.006, 0.021] 0.050 [0.046, 0.054] 0.462 [0.456, 0.469] 0.057 [0.051, 0.063]  0.687 [0.676, 0.697] 0.122 [0.097, 0.146]
+            RF-MSP class+protocol-corr   0.05 0.076 [0.055, 0.097]  0.029 [0.015, 0.043] 0.054 [0.049, 0.061] 0.508 [0.494, 0.526] 0.059 [0.052, 0.066]  0.684 [0.663, 0.712] 0.111 [0.088, 0.134]
+            RF-MSP             class-W   0.05 0.078 [0.056, 0.101]  0.035 [0.019, 0.051] 0.076 [0.067, 0.085] 0.560 [0.538, 0.581] 0.075 [0.067, 0.085]  0.762 [0.728, 0.793] 0.195 [0.174, 0.219]
+            RF-MSP    class+protocol-W   0.05 0.027 [0.021, 0.033]  0.035 [0.019, 0.052] 0.075 [0.068, 0.081] 0.441 [0.433, 0.448] 0.062 [0.057, 0.067]  0.608 [0.596, 0.619] 0.090 [0.078, 0.104]
+            RF-MSP    class+protocol-H   0.05 0.073 [0.052, 0.093]  0.016 [0.008, 0.025] 0.062 [0.055, 0.068] 0.543 [0.534, 0.552] 0.064 [0.057, 0.071]  0.742 [0.729, 0.756] 0.113 [0.093, 0.135]
+            RF-MSP  class+protocol-H-W   0.05 0.027 [0.021, 0.033]  0.035 [0.019, 0.052] 0.074 [0.067, 0.081] 0.441 [0.433, 0.448] 0.062 [0.057, 0.067]  0.608 [0.596, 0.619] 0.071 [0.065, 0.079]
+
+PER PROTOCOL / CLASS CI (class distance, 0.05)
+            rule        stratum                    a                    b                    c                    d             known_fu              flagged
+           class            TCP 0.112 [0.073, 0.159] 0.065 [0.046, 0.085] 0.048 [0.044, 0.051] 0.332 [0.326, 0.337] 0.067 [0.055, 0.080]                  NaN
+           class            UDP 0.393 [0.330, 0.445] 0.269 [0.226, 0.306] 0.005 [0.004, 0.007] 0.210 [0.206, 0.217] 0.056 [0.041, 0.070]                  NaN
+           class           ICMP       nan [nan, nan]       nan [nan, nan] 0.114 [0.106, 0.123] 0.470 [0.463, 0.477] 0.114 [0.106, 0.123]                  NaN
+           class            ARP 0.241 [0.213, 0.268] 0.119 [0.096, 0.146] 0.461 [0.423, 0.503] 0.300 [0.269, 0.362] 0.293 [0.269, 0.317]                  NaN
+           class          Other 0.183 [0.095, 0.289] 0.091 [0.035, 0.157] 0.309 [0.143, 0.490] 0.119 [0.057, 0.177] 0.207 [0.128, 0.299]                  NaN
+           class   class:Benign                  NaN                  NaN                  NaN                  NaN                  NaN 0.148 [0.108, 0.193]
+           class     class:DDoS                  NaN                  NaN                  NaN                  NaN                  NaN 0.053 [0.050, 0.056]
+           class      class:DoS                  NaN                  NaN                  NaN                  NaN                  NaN 0.041 [0.036, 0.046]
+           class    class:Recon                  NaN                  NaN                  NaN                  NaN                  NaN 0.033 [0.027, 0.040]
+           class class:Spoofing                  NaN                  NaN                  NaN                  NaN                  NaN 0.027 [0.013, 0.042]
+           class     class:MQTT                  NaN                  NaN                  NaN                  NaN                  NaN 0.033 [0.027, 0.040]
+           class  class:UNKNOWN                  NaN                  NaN                  NaN                  NaN                  NaN 0.376 [0.368, 0.383]
+class+protocol-H            TCP 0.116 [0.076, 0.162] 0.064 [0.046, 0.085] 0.041 [0.037, 0.044] 0.326 [0.320, 0.331] 0.063 [0.051, 0.076]                  NaN
+class+protocol-H            UDP 0.384 [0.312, 0.447] 0.165 [0.139, 0.191] 0.030 [0.026, 0.034] 0.227 [0.218, 0.244] 0.086 [0.069, 0.103]                  NaN
+class+protocol-H           ICMP       nan [nan, nan]       nan [nan, nan] 0.084 [0.076, 0.092] 0.402 [0.396, 0.409] 0.084 [0.076, 0.092]                  NaN
+class+protocol-H            ARP 0.049 [0.038, 0.062] 0.208 [0.173, 0.248] 0.093 [0.082, 0.107] 0.041 [0.036, 0.049] 0.060 [0.050, 0.071]                  NaN
+class+protocol-H          Other 0.002 [0.000, 0.005] 0.128 [0.053, 0.213] 0.000 [0.000, 0.000] 0.029 [0.000, 0.089] 0.002 [0.000, 0.004]                  NaN
+class+protocol-H   class:Benign                  NaN                  NaN                  NaN                  NaN                  NaN 0.147 [0.108, 0.193]
+class+protocol-H     class:DDoS                  NaN                  NaN                  NaN                  NaN                  NaN 0.054 [0.052, 0.057]
+class+protocol-H      class:DoS                  NaN                  NaN                  NaN                  NaN                  NaN 0.038 [0.033, 0.042]
+class+protocol-H    class:Recon                  NaN                  NaN                  NaN                  NaN                  NaN 0.034 [0.027, 0.042]
+class+protocol-H class:Spoofing                  NaN                  NaN                  NaN                  NaN                  NaN 0.039 [0.023, 0.056]
+class+protocol-H     class:MQTT                  NaN                  NaN                  NaN                  NaN                  NaN 0.033 [0.027, 0.040]
+class+protocol-H  class:UNKNOWN                  NaN                  NaN                  NaN                  NaN                  NaN 0.374 [0.367, 0.381]
+
+LW shrinkage mean 0.0009362409645594501 min 8.573628292651847e-05 max 0.004743549507111311 median 0.00045981185394339263
+LW SENSITIVITY
+shrinkage  auroc_mech  auroc_all  worst_class  worst_cp  overall_cp  recall_cp
+    0.001       0.919      0.769        0.293     0.104       0.066      0.374
+     0.01       0.916      0.773        0.284     0.109       0.066      0.349
+     0.05       0.910      0.778        0.268     0.100       0.064      0.327
+      0.1       0.905      0.783        0.259     0.094       0.063      0.314
+      0.3       0.889      0.795        0.249     0.088       0.061      0.291
+      0.6       0.854      0.795        0.242     0.090       0.060      0.260
+       LW       0.918      0.768        0.296     0.104       0.066      0.374
+
+BETA SELECTION {"DDoS": {"beta": 0.25, "proxy_auroc_by_beta": {"mean": {"0.0": 0.9042061681189212, "0.25": 0.9262301602841091, "0.5": 0.9093320738336207, "0.75": 0.8730281379848734, "1.0": 0.750607456290913}, "per_proxy_family": {"DoS": {"0.0": 0.9242443811159692, "0.25": 0.9017804965646472, "0.5": 0.8851536851967521, "0.75": 0.8475483291692691, "1.0": 0.7178298953778888}, "Recon": {"0.0": 0.9155685745237987, "0.25": 0.8977937713317606, "0.5": 0.8586029684600862, "0.75": 0.8110222217405807, "1.0": 0.5627258343337617}, "Spoofing": {"0.0": 0.8336485531881961, "0.25": 0.9453556799233513, "0.5": 0.9471893285400222, "0.75": 0.9486720447523175, "1.0": 0.9483572622227698}, "MQTT": {"0.0": 0.9433631636477203, "0.25": 0.959990693316677, "0.5": 0.9463823131376223, "0.75": 0.8848699562773266, "1.0": 0.7735168332292317}}}}, "DoS": {"beta": 0.25, "proxy_auroc_by_beta": {"mean": {"0.0": 0.9023684368575068, "0.25": 0.9176021157666964, "0.5": 0.9074226910133687, "0.75": 0.8734531861588093, "1.0": 0.758151747081238}, "per_proxy_family": {"DDoS": {"0.0": 0.9057320789090152, "0.25": 0.8874912866958151, "0.5": 0.8741839215073912, "0.75": 0.8406782115344577, "1.0": 0.737387859150531}, "Recon": {"0.0": 0.9009772758246337, "0.25": 0.875360306166581, "0.5": 0.849119727543294, "0.75": 0.8039839698017229, "1.0": 0.5637665978804386}, "Spoofing": {"0.0": 0.8674555987134509, "0.25": 0.949698193335766, "0.5": 0.9511898112343117, "0.75": 0.9532912722309738, "1.0": 0.9536252124307718}, "MQTT": {"0.0": 0.9353087939829274, "0.25": 0.9578586768686237, "0.5": 0.9551973037684781, "0.75": 0.8958592910680825, "1.0": 0.7778273188632105}}}}, "Recon": {"beta": 0.0, "proxy_auroc_by_beta": {"mean": {"0.0": 0.7454713133586698, "0.25": 0.6982680342330366, "0.5": 0.6779515928032249, "0.75": 0.64742500112433, "1.0": 0.524196320832222}, "per_proxy_family": {"DDoS": {"0.0": 0.5277324408934188, "0.25": 0.4291414626984428, "0.5": 0.40406667961201825, "0.75": 0.3733203453567233, "1.0": 0.36001539470692984}, "DoS": {"0.0": 0.5786827899443034, "0.25": 0.49291403733944605, "0.5": 0.4522676633008752, "0.75": 0.40898655183192517, "1.0": 0.3454015079755996}, "Spoofing": {"0.0": 0.9113164307354785, "0.25": 0.9042112150020895, "0.5": 0.8854079346009194, "0.75": 0.8377044635394901, "1.0": 0.48453390749059755}, "MQTT": {"0.0": 0.9641535918614785, "0.25": 0.9668054218921683, "0.5": 0.9700640936990869, "0.75": 0.9696886437691813, "1.0": 0.9068344731557609}}}}, "Spoofing": {"beta": 0.0, "proxy_auroc_by_beta": {"mean": {"0.0": 0.7453345356986795, "0.25": 0.6998342293488717, "0.5": 0.6766844837304853, "0.75": 0.6536394248395692, "1.0": 0.4491393293674547}, "per_proxy_family": {"DDoS": {"0.0": 0.5034913598845453, "0.25": 0.41969600719060157, "0.5": 0.377401272702721, "0.75": 0.3427621193707379, "1.0": 0.3432308946897576}, "DoS": {"0.0": 0.5736194234859227, "0.25": 0.4771686689791372, "0.5": 0.43055391052258457, "0.75": 0.38757650774762004, "1.0": 0.32851358365404093}, "Recon": {"0.0": 0.9467610864683386, "0.25": 0.9432477543578797, "0.5": 0.9371383404482391, "0.75": 0.9196378235058698, "1.0": 0.5495945448683741}, "MQTT": {"0.0": 0.9574662729559114, "0.25": 0.9592244868678683, "0.5": 0.9616444112483963, "0.75": 0.964581248734049, "1.0": 0.5752182942576464}}}}, "MQTT": {"beta": 0.0, "proxy_auroc_by_beta": {"mean": {"0.0": 0.742072063976701, "0.25": 0.7050987769102595, "0.5": 0.6820754494152278, "0.75": 0.6587952098565042, "1.0": 0.343843695420744}, "per_proxy_family": {"DDoS": {"0.0": 0.5251921455340413, "0.25": 0.4544006350197793, "0.5": 0.41231241932125756, "0.75": 0.3748856235686029, "1.0": 0.3050197012283989}, "DoS": {"0.0": 0.5991980611076411, "0.25": 0.5227126457422444, "0.5": 0.477171775452842, "0.75": 0.43476978190714133, "1.0": 0.2850130751613575}, "Recon": {"0.0": 0.9544208849400215, "0.25": 0.9513323990655813, "0.5": 0.9463225341529561, "0.75": 0.9439028650522789, "1.0": 0.29515883003323745}, "Spoofing": {"0.0": 0.8894771643251, "0.25": 0.891949427813433, "0.5": 0.8924950687338554, "0.75": 0.8816225688979936, "1.0": 0.4901831752599822}}}}, "TCPIP-Flood": {"beta": 0.5, "proxy_auroc_by_beta": {"mean": {"0.0": 0.9024444848491084, "0.25": 0.9371224914607037, "0.5": 0.9412506535749733, "0.75": 0.8926768774600564, "1.0": 0.67473966557439}, "per_proxy_family": {"Recon": {"0.0": 0.9407337453000298, "0.25": 0.9538879992839062, "0.5": 0.9547480506974458, "0.75": 0.8693413207656393, "1.0": 0.491115371234896}, "Spoofing": {"0.0": 0.8462228906397398, "0.25": 0.9177272896470656, "0.5": 0.9312910002553852, "0.75": 0.9321242007809368, "1.0": 0.9328270995750677}, "MQTT": {"0.0": 0.9203768186075556, "0.25": 0.9397521854511395, "0.5": 0.9377129097720885, "0.75": 0.8765651108335935, "1.0": 0.6002765259132063}}}}}
+Domain AUROC mean 0.8663982188282588 range 0.8339842452849358 0.908364244985242
+Weight quantiles test (median of runs) [  0.20043403   2.76623913 100.        ] cal [0.01       0.36776685 4.73862491]
+Exchangeable A|class {0.005: 0.0051, 0.01: 0.01, 0.02: 0.02, 0.05: 0.0499, 0.1: 0.1, 0.2: 0.2005} worst {0.005: 0.0407, 0.01: 0.0647, 0.02: 0.1018, 0.05: 0.1972, 0.1: 0.2784, 0.2: 0.6422}
+Exchangeable A|class+protocol {0.005: 0.0051, 0.01: 0.0101, 0.02: 0.0202, 0.05: 0.0502, 0.1: 0.1005, 0.2: 0.2009} worst {0.005: 0.0153, 0.01: 0.0258, 0.02: 0.0416, 0.05: 0.0941, 0.1: 0.1573, 0.2: 0.2575}
+Exchangeable A|class+protocol-H {0.005: 0.0051, 0.01: 0.01, 0.02: 0.0201, 0.05: 0.0501, 0.1: 0.1003, 0.2: 0.2008} worst {0.005: 0.0063, 0.01: 0.0132, 0.02: 0.0268, 0.05: 0.0656, 0.1: 0.123, 0.2: 0.233}
+Exchangeable SAFE|class {0.005: 0.005, 0.01: 0.01, 0.02: 0.0201, 0.05: 0.0499, 0.1: 0.1001, 0.2: 0.2004} worst {0.005: 0.0419, 0.01: 0.0655, 0.02: 0.0974, 0.05: 0.1982, 0.1: 0.2915, 0.2: 0.5874}
+Class distance realised overall class [0.006, 0.0156, 0.034, 0.0662, 0.1096, 0.194]
+Class distance worst class [0.027, 0.058, 0.109, 0.296, 0.547, 0.838]
+Class distance realised overall class+protocol [0.0061, 0.0168, 0.0366, 0.0665, 0.1038, 0.1827]
+Class distance worst class+protocol [0.012, 0.027, 0.053, 0.113, 0.19, 0.305]
+Class distance realised overall class+protocol-H [0.0061, 0.0167, 0.0365, 0.0663, 0.1036, 0.1826]
+Class distance worst class+protocol-H [0.011, 0.024, 0.047, 0.104, 0.182, 0.3]
+Class distance realised overall class+protocol-W [0.0057, 0.0122, 0.0271, 0.0632, 0.1188, 0.2222]
+Class distance worst class+protocol-W [0.013, 0.021, 0.041, 0.086, 0.145, 0.248]
+Class distance realised overall class+protocol-H-W [0.0057, 0.0122, 0.027, 0.063, 0.1186, 0.222]
+Class distance worst class+protocol-H-W [0.007, 0.015, 0.032, 0.074, 0.136, 0.244]
+Benign-reference @0.01: known attacks flagged 0.9672964721817029 open-set F1 0.2497615371598885
+Fused minus class distance AUROC -0.022917124183591313 [-0.03199333 -0.01390801] fused wins 0 of 30
+Selected beta {'DDoS': 0.25, 'DoS': 0.25, 'Recon': 0.0, 'Spoofing': 0.0, 'MQTT': 0.0, 'TCPIP-Flood': 0.5}
+benign->known attack (A, cp@0.05, all folds) 0.07815123071059467
+n_test dedup 192582 n_benign 37607
+
+TABLE 3 closed
+                                acc      f1          n
+split featset model task                              
+dedup all     RF    19class  0.9854  0.8642   892050.0
+                    2class   0.9976  0.9851   892050.0
+                    6class   0.9964  0.9403   892050.0
+              XGB   19class  0.9099  0.8442   892050.0
+                    2class   0.9983  0.9894   892050.0
+                    6class   0.9975  0.9477   892050.0
+      clean   RF    6class   0.7171  0.7913   889255.0
+              XGB   6class   0.7172  0.7846   889255.0
+full  all     RF    19class  0.9917  0.8706  1614182.0
+                    2class   0.9987  0.9854  1614182.0
+                    6class   0.9980  0.9410  1614182.0
+              XGB   19class  0.9466  0.8749  1614182.0
+                    2class   0.9991  0.9896  1614182.0
+                    6class   0.9986  0.9482  1614182.0
+      clean   RF    6class   0.6991  0.7822  1614182.0
+              XGB   6class   0.7383  0.7886  1614182.0
+clean 6class XGB errors by true class {'Benign': 1995, 'DDoS': 198545, 'DoS': 48671, 'MQTT': 400, 'Recon': 1330, 'Spoofing': 559} DoS+DDoS share 0.9829662027833002
+clean 6class RF errors by true class {'Benign': 1303, 'DDoS': 188841, 'DoS': 58723, 'MQTT': 523, 'Recon': 1498, 'Spoofing': 536} DoS+DDoS share 0.9846474481354206

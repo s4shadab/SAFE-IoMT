@@ -1,0 +1,7 @@
+Partition,Records,Exact duplicates within,Identical to a training record,Unique records used,Near-duplicates within (after dedup),Near-duplicate of a training record
+CICIoMT2024 open-set training pool,546427,55142,—,491285,134088,—
+CICIoMT2024 open-set test sample,266204,73011,19558,192582,66439,72872
+CICIoMT2024 full test split (45 features),1614182,721914,12228,892050,—,—
+CICIoMT2024 full test split (44 features),1614182,724201,197328,889255,—,—
+IoMT-TrafficData training file,392373,136621,—,255752,234890,—
+IoMT-TrafficData test file,130870,37808,54408,74701,65500,69930

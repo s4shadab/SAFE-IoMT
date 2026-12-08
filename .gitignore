@@ -1,0 +1,15 @@
+# raw data and local runs (CICIoMT2024 is not redistributed)
+CICIoMT2024/
+results/
+results_quick/
+cache/
+*.pcap
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# output of regenerate_tables.py
+regenerated/

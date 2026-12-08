@@ -1,0 +1,7 @@
+rule,alpha,overall_false_unknown,worst_protocol_false_unknown,unknown_recall
+Class-conditional,0.01,0.011,0.066,0.168
+Class x protocol (SAFE-IoMT),0.01,0.011,0.032,0.171
+Class-conditional,0.05,0.054,0.275,0.369
+Class x protocol (SAFE-IoMT),0.05,0.051,0.102,0.354
+Class-conditional,0.1,0.102,0.442,0.505
+Class x protocol (SAFE-IoMT),0.1,0.096,0.17,0.427

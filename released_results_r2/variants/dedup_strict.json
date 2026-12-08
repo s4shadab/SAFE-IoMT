@@ -1,0 +1,91 @@
+{
+ "train_pool_rows": 546427,
+ "train_pool_exact_duplicates": 163227,
+ "train_pool_feature_vectors_with_conflicting_labels": 1046,
+ "test_rows": 266204,
+ "test_exact_duplicates_within_test": 132278,
+ "test_rows_identical_to_train_pool_row_same_label": 138087,
+ "test_rows_identical_to_train_pool_row_any_label": 138683,
+ "test_rows_after_dedup": 124964,
+ "train_pool_rows_after_dedup": 383200,
+ "test_family_after_dedup": {
+  "MQTT": 41781,
+  "Benign": 37173,
+  "DoS": 19565,
+  "DDoS": 18657,
+  "Recon": 6044,
+  "Spoofing": 1744
+ },
+ "train_family_after_dedup": {
+  "Benign": 192358,
+  "MQTT": 92881,
+  "DDoS": 38008,
+  "DoS": 28140,
+  "Recon": 15952,
+  "Spoofing": 15861
+ },
+ "test_duplicates_by_family": {
+  "Benign": 218,
+  "DDoS": 55633,
+  "DoS": 58979,
+  "Recon": 17431,
+  "Spoofing": 0,
+  "MQTT": 17
+ },
+ "test_rows_by_family_before": {
+  "DDoS": 80000,
+  "DoS": 80000,
+  "MQTT": 41799,
+  "Benign": 37607,
+  "Recon": 25054,
+  "Spoofing": 1744
+ },
+ "near_dup_within_train_pool_after_exact_dedup": 47968,
+ "near_dup_within_test_after_exact_dedup": 12120,
+ "near_dup_test_rows_matching_train_pool": 16433,
+ "n_clusters": 633,
+ "n_test_captures": 21,
+ "variant": "strict",
+ "dropped_features": [
+  "IAT",
+  "Rate",
+  "Srate"
+ ],
+ "neardup_train_removed": 47968,
+ "neardup_test_removed_within": 12120,
+ "neardup_test_removed_vs_train": 5471,
+ "train_pool_rows_after_neardup": 335232,
+ "test_rows_after_neardup": 107373,
+ "test_family_after_neardup": {
+  "MQTT": 41465,
+  "Benign": 29498,
+  "DoS": 19279,
+  "DDoS": 9889,
+  "Recon": 5596,
+  "Spoofing": 1646
+ },
+ "test_capture_after_neardup": {
+  "Benign": 29498,
+  "MQTT-DDoS-Connect_Flood": 20000,
+  "TCP_IP-DoS-SYN": 16651,
+  "MQTT-DoS-Publish_Flood": 8469,
+  "MQTT-DDoS-Publish_Flood": 8408,
+  "TCP_IP-DDoS-SYN": 8137,
+  "Recon-Port_Scan": 3667,
+  "MQTT-DoS-Connect_Flood": 3131,
+  "ARP_Spoofing": 1646,
+  "MQTT-Malformed_Data": 1457,
+  "Recon-OS_Scan": 1048,
+  "TCP_IP-DoS-ICMP": 898,
+  "TCP_IP-DoS-UDP": 874,
+  "TCP_IP-DoS-TCP": 856,
+  "Recon-VulScan": 778,
+  "TCP_IP-DDoS-TCP": 521,
+  "TCP_IP-DDoS-ICMP1": 377,
+  "TCP_IP-DDoS-UDP2": 341,
+  "TCP_IP-DDoS-UDP1": 268,
+  "TCP_IP-DDoS-ICMP2": 245,
+  "Recon-Ping_Sweep": 103
+ },
+ "n_clusters_after_neardup": 548
+}

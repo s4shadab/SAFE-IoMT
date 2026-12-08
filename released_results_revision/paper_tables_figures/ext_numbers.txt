@@ -1,0 +1,65 @@
+runs 12 dedup {"train_pool_rows": 392373, "train_pool_exact_duplicates": 136621, "train_pool_feature_vectors_with_conflicting_labels": 19, "test_rows": 130870, "test_exact_duplicates_within_test": 37808, "test_rows_identical_to_train_pool_row_same_label": 54408, "test_rows_identical_to_train_pool_row_any_label": 54417, "test_rows_after_dedup": 74701, "train_pool_rows_after_dedup": 255752, "test_family_after_dedup": {"Benign": 52307, "SlowDoS": 20860, "MQTT": 1251, "Spoofing": 182, "Recon": 101}, "train_family_after_dedup": {"Benign": 181303, "SlowDoS": 69577, "MQTT": 3707, "Recon": 592, "Spoofing": 573}, "test_duplicates_by_family": {"Benign": 8819, "SlowDoS": 11029, "Recon": 15304, "Spoofing": 2656, "MQTT": 0}, "test_rows_by_family_before": {"Benign": 75000, "SlowDoS": 36024, "Recon": 15733, "Spoofing": 2861, "MQTT": 1252}, "near_dup_within_train_pool_after_exact_dedup": 234890, "near_dup_within_test_after_exact_dedup": 65500, "near_dup_test_rows_matching_train_pool": 69930, "n_clusters": 377, "n_test_captures": 8}
+protocol counts test {'TCP': 52954, 'UDP': 21746, 'ICMP': 1} n_test 74701
+
+EXT detectors
+          detector  auroc  recall  benign_fa  worst_class  worst_cp  overall_cp
+           XGB-MSP  0.980   0.905      0.052        0.093     0.054       0.052
+    Class distance  0.959   0.674      0.076        0.061     0.055       0.053
+       Autoencoder  0.955   0.619      0.078        0.068     0.056       0.055
+Entropy + distance  0.946   0.664      0.076        0.071     0.056       0.055
+         Deep SVDD  0.917   0.595      0.077        0.063     0.056       0.055
+  Isolation Forest  0.890   0.405      0.075        0.062     0.054       0.052
+            RF-MSP  0.888   0.796      0.046        0.052     0.047       0.042
+               MSP  0.774   0.553      0.075        0.065     0.056       0.054
+           Entropy  0.773   0.553      0.075        0.065     0.056       0.054
+            Energy  0.717   0.440      0.075        0.066     0.056       0.054
+fold MQTT {'Class distance': 0.945, 'Autoencoder': 0.992, 'RF-MSP': 0.998, 'MSP': 0.858}
+fold Recon {'Class distance': 0.959, 'Autoencoder': 0.98, 'RF-MSP': 0.856, 'MSP': 0.444}
+fold SlowDoS {'Class distance': 0.989, 'Autoencoder': 0.99, 'RF-MSP': 0.995, 'MSP': 0.873}
+fold Spoofing {'Class distance': 0.944, 'Autoencoder': 0.857, 'RF-MSP': 0.702, 'MSP': 0.919}
+
+EXT rules (mean over 10 detectors)
+               rule  alpha  overall  worst  recall  benign_unknown
+              class   0.01    0.011  0.017   0.367           0.011
+   class+protocol-H   0.01    0.011  0.011   0.382           0.010
+     class+protocol   0.01    0.011  0.011   0.380           0.010
+  protocol-quantile   0.01    0.011  0.011   0.501           0.007
+class+protocol-corr   0.01    0.009  0.011   0.357           0.008
+            class-W   0.01    0.010  0.015   0.296           0.009
+   class+protocol-W   0.01    0.010  0.011   0.298           0.009
+ class+protocol-H-W   0.01    0.010  0.011   0.300           0.009
+              class   0.05    0.053  0.067   0.604           0.054
+   class+protocol-H   0.05    0.053  0.055   0.620           0.053
+     class+protocol   0.05    0.053  0.055   0.620           0.053
+  protocol-quantile   0.05    0.053  0.055   0.678           0.047
+class+protocol-corr   0.05    0.048  0.054   0.588           0.048
+            class-W   0.05    0.050  0.063   0.528           0.049
+   class+protocol-W   0.05    0.049  0.051   0.533           0.049
+ class+protocol-H-W   0.05    0.049  0.051   0.534           0.049
+              class   0.10    0.103  0.121   0.716           0.104
+   class+protocol-H   0.10    0.102  0.106   0.755           0.103
+     class+protocol   0.10    0.102  0.106   0.754           0.103
+  protocol-quantile   0.10    0.104  0.106   0.783           0.097
+class+protocol-corr   0.10    0.095  0.105   0.707           0.096
+            class-W   0.10    0.098  0.115   0.607           0.098
+   class+protocol-W   0.10    0.098  0.100   0.638           0.097
+ class+protocol-H-W   0.10    0.098  0.100   0.639           0.097
+EXT a=0.01: worst class 0.017 cp 0.011 p=0.000244 improved 12/12; recall class 0.367 cp 0.382 p2=0.00684
+EXT a=0.05: worst class 0.067 cp 0.055 p=0.000244 improved 12/12; recall class 0.604 cp 0.620 p2=0.0801
+EXT a=0.1: worst class 0.121 cp 0.106 p=0.000244 improved 12/12; recall class 0.716 cp 0.755 p2=0.042
+EXT per detector worst @0.05
+          detector    wc    wp  improved
+       Autoencoder 0.068 0.056        12
+    Class distance 0.061 0.055        11
+Entropy + distance 0.071 0.056        12
+            RF-MSP 0.052 0.047         8
+  Isolation Forest 0.062 0.054        12
+         Deep SVDD 0.063 0.056        11
+            Energy 0.066 0.056        10
+           XGB-MSP 0.093 0.054        12
+           Entropy 0.065 0.056         8
+               MSP 0.065 0.056         8
+EXT fallback A {'test_records_protocol_level': np.float64(27.0), 'test_records_pooled': np.float64(1.0), 'test_known_protocol_level': np.float64(20.166666666666668), 'test_known_pooled': np.float64(0.75)}
+EXT LW 0.04182941948359561 domain AUROC 0.5907688564110029
+EXT exch A|cp {0.01: 0.0103, 0.05: 0.0493, 0.1: 0.0998}
+EXT beta {'MQTT': 0.0, 'Recon': 0.25, 'SlowDoS': 0.5, 'Spoofing': 0.25}

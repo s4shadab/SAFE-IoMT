@@ -1,0 +1,27 @@
+{
+ "variant": "base",
+ "fold": "TCPIP-Flood",
+ "seed": 0,
+ "unknown": [
+  "DDoS",
+  "DoS"
+ ],
+ "known": [
+  "Benign",
+  "Recon",
+  "Spoofing",
+  "MQTT"
+ ],
+ "beta": 0.5,
+ "n_features": 44,
+ "mlp_val_macro_f1": 0.8664804546153709,
+ "mlp_epochs": 26,
+ "lw_shrinkage": 0.00221405946649611,
+ "split": {},
+ "n_train": 237341,
+ "n_val": 50861,
+ "n_cal": 50863,
+ "n_test": 192582,
+ "backend": "torch",
+ "seconds": 132.8167586326599
+}

@@ -1,0 +1,26 @@
+23:14:32 external dedup {'train_pool_rows': 392373, 'train_pool_exact_duplicates': 136621, 'train_pool_feature_vectors_with_conflicting_labels': 19, 'test_rows': 130870, 'test_exact_duplicates_within_test': 37808, 'test_rows_identical_to_train_pool_row_same_label': 54408, 'test_rows_identical_to_train_pool_row_any_label': 54417, 'test_rows_after_dedup': 74701, 'train_pool_rows_after_dedup': 255752, 'test_family_after_dedup': {'Benign': 52307, 'SlowDoS': 20860, 'MQTT': 1251, 'Spoofing': 182, 'Recon': 101}, 'train_family_after_dedup': {'Benign': 181303, 'SlowDoS': 69577, 'MQTT': 3707, 'Recon': 592, 'Spoofing': 573}, 'test_duplicates_by_family': {'Benign': 8819, 'SlowDoS': 11029, 'Recon': 15304, 'Spoofing': 2656, 'MQTT': 0}, 'test_rows_by_family_before': {'Benign': 75000, 'SlowDoS': 36024, 'Recon': 15733, 'Spoofing': 2861, 'MQTT': 1252}, 'near_dup_within_train_pool_after_exact_dedup': 234890, 'near_dup_within_test_after_exact_dedup': 65500, 'near_dup_test_rows_matching_train_pool': 69930, 'n_clusters': 377, 'n_test_captures': 8}
+23:14:32 external fold=SlowDoS seed=0
+23:16:56   A: AUROC=0.988 worst=0.058 recall=0.272 (144s)
+23:16:56 external fold=Recon seed=0
+23:18:59   A: AUROC=0.962 worst=0.057 recall=0.703 (122s)
+23:18:59 external fold=Spoofing seed=0
+23:21:15   A: AUROC=0.955 worst=0.055 recall=0.753 (136s)
+23:21:15 external fold=MQTT seed=0
+23:23:04   A: AUROC=0.973 worst=0.053 recall=0.911 (109s)
+23:23:04 external fold=SlowDoS seed=1
+23:24:46   A: AUROC=0.989 worst=0.056 recall=0.594 (102s)
+23:24:46 external fold=Recon seed=1
+23:26:45   A: AUROC=0.968 worst=0.055 recall=0.713 (119s)
+23:26:45 external fold=Spoofing seed=1
+23:28:37   A: AUROC=0.929 worst=0.054 recall=0.885 (112s)
+23:28:37 external fold=MQTT seed=1
+23:30:30   A: AUROC=0.901 worst=0.056 recall=0.440 (114s)
+23:30:30 external fold=SlowDoS seed=2
+23:32:04   A: AUROC=0.989 worst=0.057 recall=0.422 (94s)
+23:32:04 external fold=Recon seed=2
+23:34:08   A: AUROC=0.947 worst=0.054 recall=0.673 (123s)
+23:34:08 external fold=Spoofing seed=2
+23:35:58   A: AUROC=0.949 worst=0.054 recall=0.885 (110s)
+23:35:58 external fold=MQTT seed=2
+23:37:57   A: AUROC=0.960 worst=0.050 recall=0.832 (119s)
+23:37:57 ALL DONE

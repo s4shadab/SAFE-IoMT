@@ -1,0 +1,6 @@
+rule,n_strata,frac_strata_above,frac_strata_sig,frac_strata_above_2x,frac_known_in_sig,n_caps,frac_caps_above,max_cap,median_cap
+class,4.833,0.498,0.461,0.143,0.449,16.0,0.521,0.474,0.056
+class+protocol,11.913,0.519,0.413,0.186,0.376,16.0,0.517,0.391,0.054
+class+protocol-H,11.913,0.518,0.413,0.186,0.376,16.0,0.514,0.379,0.053
+class+protocol-H-W,11.913,0.529,0.385,0.013,0.624,16.0,0.576,0.418,0.06
+class+protocol-W,11.913,0.529,0.385,0.013,0.624,16.0,0.58,0.426,0.061

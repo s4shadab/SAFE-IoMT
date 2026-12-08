@@ -1,0 +1,13 @@
+{
+ "backend": "torch",
+ "featset": "all",
+ "task": "6class",
+ "model": "MLP",
+ "seed": 1,
+ "n_test": 1614182,
+ "accuracy": 0.6976759745803137,
+ "macro_precision": 0.7391263732263117,
+ "macro_recall": 0.8470709694446215,
+ "macro_f1": 0.7454640765830091,
+ "seconds": 79.0770001411438
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "file": "S1.csv",
+  "caption": "Table S1. Error decomposition with group-aware 95% bootstrap confidence intervals (capture-stratified blocks of 200 records; 1,000 resamples; CICIoMT2024, six folds \u00d7 five seeds; FU = false-unknown rate on known traffic).",
+  "fs": 6
+ },
+ {
+  "file": "S2.csv",
+  "caption": "Table S2. Class distance at \u03b1 = 0.05: error rates per protocol stratum and flag rate per true class, with group-aware 95% confidence intervals.",
+  "fs": 7
+ },
+ {
+  "file": "S3.csv",
+  "caption": "Table S3. Realised false-unknown rate of known traffic per test capture (class distance, \u03b1 = 0.05; mean and maximum over the fold\u2013seed runs in which the capture holds known traffic).",
+  "fs": 7
+ },
+ {
+  "file": "S4.csv",
+  "caption": "Table S4. Validation-only \u03b2 selection: mean proxy AUROC of each \u03b2 over the hidden known families (nested proxy holdout, seed 0), and the selected \u03b2.",
+  "fs": 7
+ },
+ {
+  "file": "S5.csv",
+  "caption": "Table S5. Sensitivity of the class distance to the covariance shrinkage value (mean over six folds \u00d7 five seeds; \u03b1 = 0.05).",
+  "fs": 7
+ },
+ {
+  "file": "S6.csv",
+  "caption": "Table S6. Empirical violations of the per-stratum bound at \u03b1 = 0.05 (strata with at least 100 known test records; one-sided exact binomial test with Benjamini\u2013Hochberg adjustment; mean over six folds \u00d7 five seeds).",
+  "fs": 6
+ },
+ {
+  "file": "S7.csv",
+  "caption": "Table S7. Fallback under class \u00d7 protocol calibration (per run, mean over folds and seeds; 192,582 test records): strata below 50 calibration records and the calibration level used by their records.",
+  "fs": 7
+ },
+ {
+  "file": "S8.csv",
+  "caption": "Table S8. Exact and near-duplicate records within and across splits (exact: identical model features and label; near: identical after rounding standardised features to 0.01 SD).",
+  "fs": 7
+ },
+ {
+  "file": "S9.csv",
+  "caption": "Table S9. IoMT-TrafficData: calibration rules at three levels (mean over ten detectors, four folds \u00d7 three seeds).",
+  "fs": 7
+ }
+]

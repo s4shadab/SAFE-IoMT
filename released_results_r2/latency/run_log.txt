@@ -1,0 +1,23 @@
+05:07:45 training MLP
+05:09:41 training Random Forest
+05:09:55 training XGBoost
+05:10:29 training autoencoder, Deep SVDD, Isolation Forest
+05:11:27 class distance, matrix form vs released form: max abs difference 4.028e-03
+05:11:28 timing SAFE-IoMT default (MLP + class distance), released code
+05:11:35   latency 0.295 ms [0.283, 0.307]  throughput 25,334 rec/s [24,601, 26,068]
+05:11:35 timing SAFE-IoMT default (MLP + class distance), matrix form
+05:11:37   latency 0.217 ms [0.200, 0.235]  throughput 438,799 rec/s [415,575, 462,023]
+05:11:37 timing SAFE-IoMT full decision path (preprocessing + MLP + distance + stratum + conformal p-value)
+05:11:41   latency 0.318 ms [0.297, 0.338]  throughput 139,233 rec/s [126,254, 152,213]
+05:11:41 timing Autoencoder
+05:11:43   latency 0.161 ms [0.151, 0.170]  throughput 4,209,405 rec/s [3,968,840, 4,449,969]
+05:11:43 timing Deep SVDD
+05:11:44   latency 0.088 ms [0.081, 0.094]  throughput 5,433,527 rec/s [5,179,005, 5,688,049]
+05:11:44 timing XGBoost
+05:12:18   latency 2.922 ms [2.828, 3.017]  throughput 21,216 rec/s [19,982, 22,450]
+05:12:18 timing Isolation Forest
+05:14:45   latency 14.132 ms [12.299, 15.966]  throughput 102,510 rec/s [102,006, 103,013]
+05:14:45 timing Random Forest
+05:15:44   latency 5.632 ms [5.622, 5.642]  throughput 48,483 rec/s [48,144, 48,821]
+05:15:44 CPU: 11th Gen Intel(R) Core(TM) i7-11700 @ 2.50GHz
+05:15:44 FINISHED.

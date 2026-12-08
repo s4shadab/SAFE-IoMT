@@ -1,0 +1,289 @@
+22:21:08 ======================================================================
+22:21:08 SAFE-IoMT run {'data': '<workdir>', 'out': '<workdir>\\safe_results', 'stage': 'all', 'quick': False} {'train_cap': 25000, 'test_cap': 20000, 'seeds': [0, 1, 2, 3, 4], 'closed_seeds': [0, 1, 2], 'epochs': 30, 'patience': 4, 'batch': 512, 'beta_cap': 8000}
+22:21:08 loading data (cached after first run) ...
+22:21:09   train: ARP_Spoofing                     kept    16047 of    16047
+22:21:09   train: Benign                           kept   192732 of   192732
+22:21:09   train: MQTT-DDoS-Connect_Flood          kept    25000 of   173036
+22:21:09   train: MQTT-DDoS-Publish_Flood          kept    25000 of    27623
+22:21:09   train: MQTT-DoS-Connect_Flood           kept    12773 of    12773
+22:21:10   train: MQTT-DoS-Publish_Flood           kept    25000 of    44376
+22:21:10   train: MQTT-Malformed_Data              kept     5130 of     5130
+22:21:10   train: Recon-OS_Scan                    kept    16832 of    16832
+22:21:10   train: Recon-Ping_Sweep                 kept      740 of      740
+22:21:10   train: Recon-Port_Scan                  kept    25000 of    83981
+22:21:10   train: Recon-VulScan                    kept     2173 of     2173
+22:21:10   train: TCP_IP-DDoS-ICMP1                kept     3125 of   194938
+22:21:10   train: TCP_IP-DDoS-ICMP2                kept     3125 of   194818
+22:21:11   train: TCP_IP-DDoS-ICMP3                kept     3125 of   189710
+22:21:11   train: TCP_IP-DDoS-ICMP4                kept     3125 of   192741
+22:21:11   train: TCP_IP-DDoS-ICMP5                kept     3125 of   195032
+22:21:12   train: TCP_IP-DDoS-ICMP6                kept     3125 of   190875
+22:21:12   train: TCP_IP-DDoS-ICMP7                kept     3125 of   186022
+22:21:12   train: TCP_IP-DDoS-ICMP8                kept     3125 of   193340
+22:21:13   train: TCP_IP-DDoS-SYN1                 kept     6250 of   199390
+22:21:13   train: TCP_IP-DDoS-SYN2                 kept     6250 of   203669
+22:21:13   train: TCP_IP-DDoS-SYN3                 kept     6250 of   202023
+22:21:14   train: TCP_IP-DDoS-SYN4                 kept     6250 of   196880
+22:21:14   train: TCP_IP-DDoS-TCP1                 kept     6250 of   202311
+22:21:15   train: TCP_IP-DDoS-TCP2                 kept     6250 of   197081
+22:21:15   train: TCP_IP-DDoS-TCP3                 kept     6250 of   204075
+22:21:15   train: TCP_IP-DDoS-TCP4                 kept     6250 of   200998
+22:21:16   train: TCP_IP-DDoS-UDP1                 kept     3125 of   206170
+22:21:16   train: TCP_IP-DDoS-UDP2                 kept     3125 of   207295
+22:21:16   train: TCP_IP-DDoS-UDP3                 kept     3125 of   206604
+22:21:17   train: TCP_IP-DDoS-UDP4                 kept     3125 of   206343
+22:21:17   train: TCP_IP-DDoS-UDP5                 kept     3125 of   205507
+22:21:17   train: TCP_IP-DDoS-UDP6                 kept     3125 of   202247
+22:21:18   train: TCP_IP-DDoS-UDP7                 kept     3125 of   197685
+22:21:18   train: TCP_IP-DDoS-UDP8                 kept     3125 of   204105
+22:21:18   train: TCP_IP-DoS-ICMP1                 kept     6250 of   104507
+22:21:18   train: TCP_IP-DoS-ICMP2                 kept     6250 of    96977
+22:21:19   train: TCP_IP-DoS-ICMP3                 kept     6250 of   108686
+22:21:19   train: TCP_IP-DoS-ICMP4                 kept     6250 of   106122
+22:21:19   train: TCP_IP-DoS-SYN1                  kept     6250 of   111431
+22:21:19   train: TCP_IP-DoS-SYN2                  kept     6250 of   111647
+22:21:19   train: TCP_IP-DoS-SYN3                  kept     6250 of   108190
+22:21:20   train: TCP_IP-DoS-SYN4                  kept     6250 of   110635
+22:21:20   train: TCP_IP-DoS-TCP1                  kept     6250 of    95407
+22:21:20   train: TCP_IP-DoS-TCP2                  kept     6250 of    95521
+22:21:20   train: TCP_IP-DoS-TCP3                  kept     6250 of    95968
+22:21:20   train: TCP_IP-DoS-TCP4                  kept     6250 of    93488
+22:21:20   train: TCP_IP-DoS-UDP1                  kept     6250 of   137011
+22:21:21   train: TCP_IP-DoS-UDP2                  kept     6250 of   140492
+22:21:21   train: TCP_IP-DoS-UDP3                  kept     6250 of   146146
+22:21:21   train: TCP_IP-DoS-UDP4                  kept     6250 of   143301
+22:21:22   test: ARP_Spoofing                     kept     1744 of     1744
+22:21:22   test: Benign                           kept    37607 of    37607
+22:21:22   test: MQTT-DDoS-Connect_Flood          kept    20000 of    41916
+22:21:22   test: MQTT-DDoS-Publish_Flood          kept     8416 of     8416
+22:21:22   test: MQTT-DoS-Connect_Flood           kept     3131 of     3131
+22:21:22   test: MQTT-DoS-Publish_Flood           kept     8505 of     8505
+22:21:22   test: MQTT-Malformed_Data              kept     1747 of     1747
+22:21:22   test: Recon-OS_Scan                    kept     3834 of     3834
+22:21:22   test: Recon-Ping_Sweep                 kept      186 of      186
+22:21:22   test: Recon-Port_Scan                  kept    20000 of    22622
+22:21:22   test: Recon-VulScan                    kept     1034 of     1034
+22:21:22   test: TCP_IP-DDoS-ICMP1                kept    10000 of   154007
+22:21:22   test: TCP_IP-DDoS-ICMP2                kept    10000 of   195692
+22:21:23   test: TCP_IP-DDoS-SYN                  kept    20000 of   172397
+22:21:23   test: TCP_IP-DDoS-TCP                  kept    20000 of   182598
+22:21:23   test: TCP_IP-DDoS-UDP1                 kept    10000 of   205654
+22:21:24   test: TCP_IP-DDoS-UDP2                 kept    10000 of   156416
+22:21:24   test: TCP_IP-DoS-ICMP                  kept    20000 of    98432
+22:21:24   test: TCP_IP-DoS-SYN                   kept    20000 of    98595
+22:21:24   test: TCP_IP-DoS-TCP                   kept    20000 of    82096
+22:21:24   test: TCP_IP-DoS-UDP                   kept    20000 of   137553
+22:21:25   test: ARP_Spoofing                     kept     1744 of     1744
+22:21:25   test: Benign                           kept    37607 of    37607
+22:21:25   test: MQTT-DDoS-Connect_Flood          kept    41916 of    41916
+22:21:25   test: MQTT-DDoS-Publish_Flood          kept     8416 of     8416
+22:21:25   test: MQTT-DoS-Connect_Flood           kept     3131 of     3131
+22:21:25   test: MQTT-DoS-Publish_Flood           kept     8505 of     8505
+22:21:25   test: MQTT-Malformed_Data              kept     1747 of     1747
+22:21:25   test: Recon-OS_Scan                    kept     3834 of     3834
+22:21:25   test: Recon-Ping_Sweep                 kept      186 of      186
+22:21:25   test: Recon-Port_Scan                  kept    22622 of    22622
+22:21:25   test: Recon-VulScan                    kept     1034 of     1034
+22:21:25   test: TCP_IP-DDoS-ICMP1                kept   154007 of   154007
+22:21:25   test: TCP_IP-DDoS-ICMP2                kept   195692 of   195692
+22:21:26   test: TCP_IP-DDoS-SYN                  kept   172397 of   172397
+22:21:26   test: TCP_IP-DDoS-TCP                  kept   182598 of   182598
+22:21:26   test: TCP_IP-DDoS-UDP1                 kept   205654 of   205654
+22:21:27   test: TCP_IP-DDoS-UDP2                 kept   156416 of   156416
+22:21:27   test: TCP_IP-DoS-ICMP                  kept    98432 of    98432
+22:21:27   test: TCP_IP-DoS-SYN                   kept    98595 of    98595
+22:21:27   test: TCP_IP-DoS-TCP                   kept    82096 of    82096
+22:21:28   test: TCP_IP-DoS-UDP                   kept   137553 of   137553
+22:21:28 ---- stage audit
+22:21:31 audit train 7160831 rows in files, 546427 used
+22:21:33 audit test 1614182 rows in files, 1614182 used
+22:21:44 audit: written
+22:21:44 ---- stage audit finished in 0.3 min
+22:21:44 ---- stage closed
+22:21:53 closed all 2class LR s0: acc=0.9965 F1=0.9622
+22:22:06 closed all 2class RF s0: acc=0.9986 F1=0.9850
+22:22:18 closed all 2class RF s1: acc=0.9987 F1=0.9859
+22:22:32 closed all 2class RF s2: acc=0.9987 F1=0.9857
+22:22:39 closed all 2class XGB s0: acc=0.9990 F1=0.9885
+22:22:46 closed all 2class XGB s1: acc=0.9990 F1=0.9885
+22:22:54 closed all 2class XGB s2: acc=0.9990 F1=0.9885
+22:24:42 closed all 2class MLP s0: acc=0.9981 F1=0.9803
+22:26:40 closed all 2class MLP s1: acc=0.9979 F1=0.9781
+22:28:41 closed all 2class MLP s2: acc=0.9979 F1=0.9781
+22:29:04 closed all 6class LR s0: acc=0.6636 F1=0.7308
+22:29:19 closed all 6class RF s0: acc=0.9981 F1=0.9441
+22:29:34 closed all 6class RF s1: acc=0.9980 F1=0.9398
+22:29:49 closed all 6class RF s2: acc=0.9980 F1=0.9419
+22:30:36 closed all 6class XGB s0: acc=0.9983 F1=0.9457
+22:31:22 closed all 6class XGB s1: acc=0.9983 F1=0.9457
+22:32:08 closed all 6class XGB s2: acc=0.9983 F1=0.9457
+22:33:17 closed all 6class MLP s0: acc=0.7329 F1=0.7440
+22:34:36 closed all 6class MLP s1: acc=0.6977 F1=0.7455
+22:35:47 closed all 6class MLP s2: acc=0.6922 F1=0.7408
+22:36:33 closed all 19class LR s0: acc=0.6879 F1=0.6213
+22:36:55 closed all 19class RF s0: acc=0.9913 F1=0.8634
+22:37:16 closed all 19class RF s1: acc=0.9915 F1=0.8667
+22:37:37 closed all 19class RF s2: acc=0.9915 F1=0.8685
+22:39:52 closed all 19class XGB s0: acc=0.9653 F1=0.8790
+22:42:08 closed all 19class XGB s1: acc=0.9653 F1=0.8790
+22:44:29 closed all 19class XGB s2: acc=0.9653 F1=0.8790
+22:45:33 closed all 19class MLP s0: acc=0.6808 F1=0.6252
+22:47:33 closed all 19class MLP s1: acc=0.6925 F1=0.6254
+22:48:40 closed all 19class MLP s2: acc=0.7115 F1=0.6221
+22:49:05 closed clean 6class LR s0: acc=0.6613 F1=0.7292
+22:49:25 closed clean 6class RF s0: acc=0.6991 F1=0.7805
+22:49:45 closed clean 6class RF s1: acc=0.6994 F1=0.7781
+22:50:05 closed clean 6class RF s2: acc=0.6987 F1=0.7770
+22:50:51 closed clean 6class XGB s0: acc=0.7331 F1=0.7901
+22:51:39 closed clean 6class XGB s1: acc=0.7331 F1=0.7901
+22:52:26 closed clean 6class XGB s2: acc=0.7331 F1=0.7901
+22:54:23 closed clean 6class MLP s0: acc=0.6689 F1=0.7441
+22:55:38 closed clean 6class MLP s1: acc=0.6737 F1=0.7299
+22:56:49 closed clean 6class MLP s2: acc=0.7433 F1=0.7568
+22:56:49 ---- stage closed finished in 35.1 min
+22:56:49 ---- stage open
+22:56:49 open-set fold=DDoS seed=0 ...
+22:57:16   beta selection (proxy AUROC): {0.0: 0.9050458188876359, 0.25: 0.927884337621509, 0.5: 0.9020551389409754, 0.75: 0.8669641801718984, 1.0: 0.76935027182117} -> beta=0.25
+22:59:42   SAFE AUROC=0.4641 recall@0.05=0.109 benignFA@0.05=0.2793  (173s)
+22:59:42 open-set fold=DoS seed=0 ...
+23:00:05   beta selection (proxy AUROC): {0.0: 0.902746044577388, 0.25: 0.9218642558297274, 0.5: 0.9029291024232592, 0.75: 0.8701210817787537, 1.0: 0.7910697819077483} -> beta=0.25
+23:02:41   SAFE AUROC=0.4964 recall@0.05=0.050 benignFA@0.05=0.1997  (179s)
+23:02:41 open-set fold=Recon seed=0 ...
+23:03:04   beta selection (proxy AUROC): {0.0: 0.7153405691645179, 0.25: 0.6733274075593474, 0.5: 0.6467247395124662, 0.75: 0.6059986961889108, 1.0: 0.48275835322786387} -> beta=0.0
+23:06:16   SAFE AUROC=0.9780 recall@0.05=0.911 benignFA@0.05=0.2770  (215s)
+23:06:16 open-set fold=Spoofing seed=0 ...
+23:06:42   beta selection (proxy AUROC): {0.0: 0.7454375801246585, 0.25: 0.6962237281268526, 0.5: 0.6720307162428998, 0.75: 0.6514023568834354, 1.0: 0.4336465240419649} -> beta=0.0
+23:10:06   SAFE AUROC=0.9002 recall@0.05=0.033 benignFA@0.05=0.1065  (230s)
+23:10:06 open-set fold=MQTT seed=0 ...
+23:10:34   beta selection (proxy AUROC): {0.0: 0.7455616143481847, 0.25: 0.70207284153202, 0.5: 0.6799366785468566, 0.75: 0.6517709516266879, 1.0: 0.3709051426468979} -> beta=0.0
+23:13:15   SAFE AUROC=0.9576 recall@0.05=0.479 benignFA@0.05=0.2561  (189s)
+23:13:15 open-set fold=TCPIP-Flood seed=0 ...
+23:13:28   beta selection (proxy AUROC): {0.0: 0.9138650516688497, 0.25: 0.9386851725776838, 0.5: 0.9447581420447043, 0.75: 0.8945336571912789, 1.0: 0.7138879032287145} -> beta=0.5
+23:15:45   SAFE AUROC=0.9251 recall@0.05=0.621 benignFA@0.05=0.1850  (150s)
+23:15:45 open-set fold=DDoS seed=1 ...
+23:18:47   SAFE AUROC=0.5045 recall@0.05=0.086 benignFA@0.05=0.1970  (182s)
+23:18:47 open-set fold=DoS seed=1 ...
+02:14:11 ======================================================================
+02:14:11 SAFE-IoMT run {'data': '<workdir>', 'out': '<workdir>\\safe_results', 'stage': 'all', 'quick': False} {'train_cap': 25000, 'test_cap': 20000, 'seeds': [0, 1, 2, 3, 4], 'closed_seeds': [0, 1, 2], 'epochs': 30, 'patience': 4, 'batch': 512, 'beta_cap': 8000}
+02:14:11 loading data (cached after first run) ...
+02:14:13 ---- stage audit
+02:14:13 audit: done already
+02:14:13 ---- stage audit finished in 0.0 min
+02:14:13 ---- stage closed
+02:14:24 ---- stage closed finished in 0.2 min
+02:14:24 ---- stage open
+02:14:24 open-set fold=DoS seed=1 ...
+02:17:03   SAFE AUROC=0.4792 recall@0.05=0.047 benignFA@0.05=0.1894  (160s)
+02:17:03 open-set fold=Recon seed=1 ...
+02:20:11   SAFE AUROC=0.9586 recall@0.05=0.699 benignFA@0.05=0.2721  (188s)
+02:20:11 open-set fold=Spoofing seed=1 ...
+02:23:52   SAFE AUROC=0.8826 recall@0.05=0.222 benignFA@0.05=0.1805  (220s)
+02:23:52 open-set fold=MQTT seed=1 ...
+02:27:20   SAFE AUROC=0.9560 recall@0.05=0.627 benignFA@0.05=0.2546  (208s)
+02:27:20 open-set fold=TCPIP-Flood seed=1 ...
+02:29:56   SAFE AUROC=0.9363 recall@0.05=0.783 benignFA@0.05=0.2038  (156s)
+02:29:56 open-set fold=DDoS seed=2 ...
+02:33:01   SAFE AUROC=0.4529 recall@0.05=0.117 benignFA@0.05=0.1971  (185s)
+02:33:01 open-set fold=DoS seed=2 ...
+02:36:15   SAFE AUROC=0.4772 recall@0.05=0.045 benignFA@0.05=0.1649  (193s)
+02:36:15 open-set fold=Recon seed=2 ...
+02:38:35   SAFE AUROC=0.9691 recall@0.05=0.909 benignFA@0.05=0.3094  (140s)
+02:38:35 open-set fold=Spoofing seed=2 ...
+02:42:28   SAFE AUROC=0.8565 recall@0.05=0.012 benignFA@0.05=0.1939  (234s)
+02:42:28 open-set fold=MQTT seed=2 ...
+02:46:20   SAFE AUROC=0.9560 recall@0.05=0.645 benignFA@0.05=0.2820  (231s)
+02:46:20 open-set fold=TCPIP-Flood seed=2 ...
+02:49:16   SAFE AUROC=0.9173 recall@0.05=0.633 benignFA@0.05=0.2212  (176s)
+02:49:16 open-set fold=DDoS seed=3 ...
+02:53:53   SAFE AUROC=0.5204 recall@0.05=0.105 benignFA@0.05=0.1813  (278s)
+02:53:53 open-set fold=DoS seed=3 ...
+02:56:53   SAFE AUROC=0.5083 recall@0.05=0.053 benignFA@0.05=0.1775  (180s)
+02:56:53 open-set fold=Recon seed=3 ...
+03:01:18   SAFE AUROC=0.9751 recall@0.05=0.903 benignFA@0.05=0.2723  (265s)
+03:01:18 open-set fold=Spoofing seed=3 ...
+03:06:21   SAFE AUROC=0.8450 recall@0.05=0.009 benignFA@0.05=0.1421  (303s)
+03:06:21 open-set fold=MQTT seed=3 ...
+03:10:15   SAFE AUROC=0.9645 recall@0.05=0.900 benignFA@0.05=0.2508  (234s)
+03:10:15 open-set fold=TCPIP-Flood seed=3 ...
+03:12:49   SAFE AUROC=0.9279 recall@0.05=0.613 benignFA@0.05=0.2041  (154s)
+03:12:49 open-set fold=DDoS seed=4 ...
+03:15:51   SAFE AUROC=0.4854 recall@0.05=0.114 benignFA@0.05=0.1911  (183s)
+03:15:51 open-set fold=DoS seed=4 ...
+03:18:49   SAFE AUROC=0.4574 recall@0.05=0.058 benignFA@0.05=0.1887  (178s)
+03:18:49 open-set fold=Recon seed=4 ...
+03:21:38   SAFE AUROC=0.9625 recall@0.05=0.912 benignFA@0.05=0.2919  (169s)
+03:21:38 open-set fold=Spoofing seed=4 ...
+03:25:26   SAFE AUROC=0.8725 recall@0.05=0.013 benignFA@0.05=0.1815  (228s)
+03:25:26 open-set fold=MQTT seed=4 ...
+03:28:58   SAFE AUROC=0.9477 recall@0.05=0.469 benignFA@0.05=0.2641  (212s)
+03:28:58 open-set fold=TCPIP-Flood seed=4 ...
+03:31:34   SAFE AUROC=0.9078 recall@0.05=0.419 benignFA@0.05=0.1668  (156s)
+03:31:34 ---- stage open finished in 77.2 min
+03:31:34 ---- stage efficiency
+03:32:53 Traceback (most recent call last):
+  File "<workdir>\safe_iomt.py", line 756, in main
+    {"audit": lambda: stage_audit(D, out), "closed": lambda: stage_closed(D, out, cfg),
+  File "<workdir>\safe_iomt.py", line 757, in <lambda>
+    "open": lambda: stage_open(D, out, cfg), "efficiency": lambda: stage_efficiency(D, out, cfg),
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workdir>\safe_iomt.py", line 614, in stage_efficiency
+    xg = xgb.XGBClassifier(n_estimators=300, max_depth=8, tree_method="hist", n_jobs=-1).fit(X[~va][:300000], y[~va][:300000])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<env>\Lib\site-packages\xgboost\core.py", line 751, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "<env>\Lib\site-packages\xgboost\sklearn.py", line 1761, in fit
+    raise ValueError(
+ValueError: Invalid classes inferred from unique values of `y`.  Expected: [0 1 2 3], got [0 3 4 5]
+
+03:32:53 stage efficiency FAILED - re-run the same command to resume
+08:14:03 ======================================================================
+08:14:03 SAFE-IoMT run {'data': '<workdir>', 'out': '<workdir>\\safe_results', 'stage': 'all', 'quick': False} {'train_cap': 25000, 'test_cap': 20000, 'seeds': [0, 1, 2, 3, 4], 'closed_seeds': [0, 1, 2], 'epochs': 30, 'patience': 4, 'batch': 512, 'beta_cap': 8000}
+08:14:03 loading data (cached after first run) ...
+08:14:05 ---- stage audit
+08:14:05 audit: done already
+08:14:05 ---- stage audit finished in 0.0 min
+08:14:05 ---- stage closed
+08:14:17 ---- stage closed finished in 0.2 min
+08:14:17 ---- stage open
+08:14:17 ---- stage open finished in 0.0 min
+08:14:17 ---- stage efficiency
+08:15:33 Traceback (most recent call last):
+  File "<workdir>\safe_iomt.py", line 756, in main
+    {"audit": lambda: stage_audit(D, out), "closed": lambda: stage_closed(D, out, cfg),
+  File "<workdir>\safe_iomt.py", line 757, in <lambda>
+    "open": lambda: stage_open(D, out, cfg), "efficiency": lambda: stage_efficiency(D, out, cfg),
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workdir>\safe_iomt.py", line 614, in stage_efficiency
+    xg = xgb.XGBClassifier(n_estimators=300, max_depth=8, tree_method="hist", n_jobs=-1).fit(X[~va][:300000], y[~va][:300000])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<env>\Lib\site-packages\xgboost\core.py", line 751, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "<env>\Lib\site-packages\xgboost\sklearn.py", line 1761, in fit
+    raise ValueError(
+ValueError: Invalid classes inferred from unique values of `y`.  Expected: [0 1 2 3], got [0 3 4 5]
+
+08:15:33 stage efficiency FAILED - re-run the same command to resume
+08:37:20 ======================================================================
+08:37:20 SAFE-IoMT run {'data': '<workdir>', 'out': '<workdir>\\safe_results', 'stage': 'all', 'quick': False} {'train_cap': 25000, 'test_cap': 20000, 'seeds': [0, 1, 2, 3, 4], 'closed_seeds': [0, 1, 2], 'epochs': 30, 'patience': 4, 'batch': 512, 'beta_cap': 8000}
+08:37:20 loading data (cached after first run) ...
+08:37:21 ---- stage audit
+08:37:21 audit: done already
+08:37:21 ---- stage audit finished in 0.0 min
+08:37:21 ---- stage closed
+08:37:30 ---- stage closed finished in 0.2 min
+08:37:30 ---- stage open
+08:37:30 ---- stage open finished in 0.0 min
+08:37:30 ---- stage efficiency
+08:40:25 efficiency SAFE-IoMT: {'params_or_nodes': 18886, 'model_bytes': 77799, 'latency_ms_single': 0.4134048000000803, 'throughput_per_s_batch4096': 21250.681464113844}
+08:40:34 efficiency RF: {'params_or_nodes': 4168958, 'model_bytes': 466960366, 'latency_ms_single': 17.481244799999786, 'throughput_per_s_batch4096': 107385.59082519173}
+08:40:35 efficiency XGBoost: {'params_or_nodes': None, 'model_bytes': 9833357, 'latency_ms_single': 1.07459179999978, 'throughput_per_s_batch4096': 294855.2934308936}
+08:40:35 efficiency Autoencoder: {'params_or_nodes': 3964, 'model_bytes': 18464, 'latency_ms_single': 0.15703179999991335, 'throughput_per_s_batch4096': 5223557.017905346}
+08:40:35 efficiency DeepSVDD: {'params_or_nodes': 4864, 'model_bytes': 20248, 'latency_ms_single': 0.09815040000012232, 'throughput_per_s_batch4096': 12414378.370744264}
+08:40:41 efficiency IsoForest: {'params_or_nodes': 22834, 'model_bytes': 2149299, 'latency_ms_single': 11.975081000000046, 'throughput_per_s_batch4096': 101776.01127484106}
+08:40:41 ---- stage efficiency finished in 3.2 min
+08:40:41 ---- stage summary
+08:40:46 summary: tables -> <workdir>\safe_results\tables  figures -> <workdir>\safe_results\figures
+08:40:46 ---- stage summary finished in 0.1 min
+08:40:46 ALL DONE
